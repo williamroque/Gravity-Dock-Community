@@ -4,7 +4,7 @@
   "description": "Nodes for interacting with the local filesystem (reading, writing, watching, and path manipulation).",
   "repo": "https://github.com/williamroque/GravityDock-Filesystem",
   "ref": "v1.0.0",
-  "commit": "355cfe5ce2f8b97825b0769d3b1d002d6cfab5f4",
+  "commit": "5826abd32f1dd8c3b9bf24a2cd0fce138f792e26",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

@@ -4,7 +4,7 @@
   "description": "Fetch web pages, extract structured data, and convert HTML to PDF.",
   "repo": "https://github.com/williamroque/GravityDock-Web",
   "ref": "v1.1.0",
-  "commit": "0fa3b43a1a5599b660c95faade194ee016eb8072",
+  "commit": "24876aeffb522d6ef77a285ef11a7f225afdf8c2",
   "version": "1.1.0",
   "author": "Gravity Dock",
   "license": "MIT",

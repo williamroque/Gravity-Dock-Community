@@ -4,7 +4,7 @@
   "description": "Read, transform, analyze, compose, and export raster images and vector SVG graphics, including FITS.",
   "repo": "https://github.com/williamroque/GravityDock-Images",
   "ref": "v1.0.0",
-  "commit": "f70e8c235109f385ce61214f063413f25ffa3628",
+  "commit": "5216d32dbd894c92dfe31b7692c9d72884af93c9",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
