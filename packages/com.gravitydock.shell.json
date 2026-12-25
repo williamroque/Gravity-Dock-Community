@@ -4,7 +4,7 @@
   "description": "Composable shell execution, parameterized scripts, environment contexts, and live terminal streaming.",
   "repo": "https://github.com/williamroque/GravityDock-Shell",
   "ref": "v1.0.0",
-  "commit": "59eb31a515e18c4782d38502583c1d976be2b295",
+  "commit": "3cf496ffdbee0e5efc5ad9b6b361b010fa9c7268",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

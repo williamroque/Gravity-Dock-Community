@@ -11,7 +11,9 @@
     "validate": "node scripts/validate.mjs",
     "validate:strict": "node scripts/validate.mjs --strict",
     "build": "node scripts/build.mjs",
-    "catalog": "node scripts/generate-catalog.mjs"
+    "catalog": "node scripts/generate-catalog.mjs",
+    "sync:packages": "node scripts/sync-packages.mjs",
+    "sync:packages:remote": "node scripts/sync-packages.mjs --remote"
   },
   "dependencies": {
     "adm-zip": "^0.5.16",

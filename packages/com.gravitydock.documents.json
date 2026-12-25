@@ -4,7 +4,7 @@
   "description": "Universal semantic document abstraction (core:document) for reading, transforming, diffing, theming, previewing, and exporting documents.",
   "repo": "https://github.com/williamroque/GravityDock-Documents",
   "ref": "v1.0.0",
-  "commit": "268c8a14b4c7cd0d35ddca08b3ac1450df99c535",
+  "commit": "5a80af1ba763ed119b366f99482a71d49f820a2d",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

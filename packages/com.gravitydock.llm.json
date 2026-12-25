@@ -4,7 +4,7 @@
   "description": "Integration with Ollama and Gemini for language modeling and embeddings.",
   "repo": "https://github.com/williamroque/GravityDock-LLM",
   "ref": "v1.0.0",
-  "commit": "43cb13cd8369ccdf718ce8ec831972568dcd9b0e",
+  "commit": "af62be23b3ce3ff193f54957fc7b90d18f1b26d3",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

@@ -1,0 +1,196 @@
+name: Update Package Entry
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Package ID (e.g. com.example.foo)
+        required: true
+        type: string
+      repo:
+        description: GitHub repository URL (https://github.com/owner/repo)
+        required: true
+        type: string
+      ref:
+        description: Release tag or branch (e.g. v1.0.0)
+        required: true
+        type: string
+      commit:
+        description: Pinned 40-char commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  update-package:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.issue.title, '[Package]:') ||
+      contains(github.event.issue.labels.*.name, 'package')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install validator dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Verify submission and build update branch
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          INPUT_ID: ${{ inputs.id }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_REF: ${{ inputs.ref }}
+          INPUT_COMMIT: ${{ inputs.commit }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { execFileSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import os from 'node:os';
+          import path from 'node:path';
+
+          const eventName = process.env.EVENT_NAME;
+          const issueNumber = process.env.ISSUE_NUMBER;
+
+          function parseIssueField(body, heading) {
+            const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const re = new RegExp(`###\\s+${escaped}\\s*\\r?\\n\\r?\\n([\\s\\S]*?)(?=\\r?\\n###\\s+|$)`);
+            const match = (body || '').match(re);
+            if (!match) return '';
+            const val = match[1].trim();
+            return val === '_No response_' ? '' : val;
+          }
+
+          function commentIssue(msg) {
+            if (eventName === 'issues' && issueNumber) {
+              execFileSync('gh', ['issue', 'comment', issueNumber, '--body', msg], { stdio: 'inherit' });
+            }
+          }
+
+          function failWith(msg) {
+            console.error(msg);
+            commentIssue(`Automated package verification failed:\n\n- ${msg}`);
+            process.exit(1);
+          }
+
+          const body = process.env.ISSUE_BODY || '';
+          const id = (eventName === 'workflow_dispatch' ? process.env.INPUT_ID : parseIssueField(body, 'Package ID')).trim();
+          const rawRepo = (eventName === 'workflow_dispatch' ? process.env.INPUT_REPO : parseIssueField(body, 'GitHub Repository URL')).trim();
+          const repo = rawRepo.replace(/\.git$/, '');
+          const ref = (eventName === 'workflow_dispatch' ? process.env.INPUT_REF : parseIssueField(body, 'Release Tag')).trim();
+          const commit = (eventName === 'workflow_dispatch' ? process.env.INPUT_COMMIT : parseIssueField(body, 'Commit SHA (40 hex chars)')).trim();
+
+          if (!/^[a-zA-Z0-9._-]+$/.test(id) || id.includes('..')) {
+            failWith(`Invalid package ID: '${id}'`);
+          }
+          if (!/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+            failWith(`Invalid GitHub repository URL: '${repo}'`);
+          }
+          if (!/^[0-9a-f]{40}$/.test(commit)) {
+            failWith(`Invalid 40-char commit SHA: '${commit}'`);
+          }
+
+          const entryPath = path.join('packages', `${id}.json`);
+          const exists = fs.existsSync(entryPath);
+          const existing = exists ? JSON.parse(fs.readFileSync(entryPath, 'utf8')) : null;
+
+          if (existing && existing.repo.replace(/\.git$/, '') !== repo) {
+            failWith(`Repository mismatch for '${id}': registered repo is '${existing.repo}', submitted '${repo}'.`);
+          }
+
+          const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gd-pkg-'));
+          execFileSync('git', ['init', tmpDir], { stdio: 'inherit' });
+          execFileSync('git', ['-C', tmpDir, 'remote', 'add', 'origin', repo], { stdio: 'inherit' });
+          execFileSync('git', ['-C', tmpDir, 'fetch', '--depth=1', 'origin', commit], { stdio: 'inherit' });
+          execFileSync('git', ['-C', tmpDir, 'checkout', '--detach', 'FETCH_HEAD'], { stdio: 'inherit' });
+
+          const verifiedHead = execFileSync('git', ['-C', tmpDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+          if (verifiedHead !== commit) {
+            failWith(`Commit authenticity check failed: expected '${commit}', got '${verifiedHead}'.`);
+          }
+
+          const manifestPath = path.join(tmpDir, 'manifest.json');
+          if (!fs.existsSync(manifestPath)) {
+            failWith(`manifest.json not found at commit ${commit}.`);
+          }
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+          if (manifest.id !== id) {
+            failWith(`manifest.json id '${manifest.id}' does not match submitted id '${id}'.`);
+          }
+
+          execFileSync('npm', ['ci', '--ignore-scripts'], { cwd: tmpDir, stdio: 'inherit' });
+          execFileSync('npm', ['run', 'build'], { cwd: tmpDir, stdio: 'inherit' });
+
+          const oldPerms = new Set(existing?.permissions || []);
+          const newPerms = Array.isArray(manifest.permissions) ? manifest.permissions : [];
+          const newPermSet = new Set(newPerms);
+          const addedPerms = newPerms.filter((p) => !oldPerms.has(p));
+          const removedPerms = [...oldPerms].filter((p) => !newPermSet.has(p));
+
+          const nextEntry = {
+            ...(existing || {}),
+            id,
+            name: manifest.name,
+            description: manifest.description || existing?.description || '',
+            repo,
+            ref: ref || `v${manifest.version}`,
+            commit,
+            version: manifest.version,
+            author: manifest.author || existing?.author || '',
+            license: manifest.license || existing?.license || 'MIT',
+            official: existing?.official ?? false,
+            minAppVersion: manifest.minAppVersion || existing?.minAppVersion || '1.1.0',
+            permissions: newPerms,
+          };
+
+          fs.writeFileSync(entryPath, JSON.stringify(nextEntry, null, 2) + '\n');
+          execFileSync('npm', ['run', 'validate:strict'], { stdio: 'inherit' });
+
+          const shortSha = commit.slice(0, 7);
+          const branch = `update/${id}-${shortSha}`;
+          const diffSummary = [
+            `**Package:** \`${id}\` (${existing ? `${existing.version} → ${nextEntry.version}` : nextEntry.version})`,
+            `**Repo:** ${repo}`,
+            `**Commit:** \`${commit}\` (\`${nextEntry.ref}\`)`,
+            `**Permissions added:** ${addedPerms.length ? addedPerms.map((p) => `\`${p}\``).join(', ') : 'none'}`,
+            `**Permissions removed:** ${removedPerms.length ? removedPerms.map((p) => `\`${p}\``).join(', ') : 'none'}`,
+            '',
+            'Automated build and `npm run validate:strict` passed. Maintainer review is required before merge.',
+          ].join('\n');
+
+          fs.writeFileSync('/tmp/gd-pr-body.md', diffSummary);
+          execFileSync('git', ['config', 'user.name', 'github-actions[bot]'], { stdio: 'inherit' });
+          execFileSync('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], { stdio: 'inherit' });
+          execFileSync('git', ['checkout', '-B', branch], { stdio: 'inherit' });
+          execFileSync('git', ['add', entryPath], { stdio: 'inherit' });
+          execFileSync('git', ['commit', '-m', `Update ${id} to ${nextEntry.version} (${shortSha})`], { stdio: 'inherit' });
+          execFileSync('git', ['push', '--force', 'origin', branch], { stdio: 'inherit' });
+
+          const prUrl = execFileSync(
+            'gh',
+            [
+              'pr', 'create',
+              '--base', 'main',
+              '--head', branch,
+              '--title', `Update ${id} to ${nextEntry.version}`,
+              '--body-file', '/tmp/gd-pr-body.md',
+            ],
+            { encoding: 'utf8' }
+          ).trim();
+
+          commentIssue(`Verified commit \`${shortSha}\` and opened PR for maintainer review: ${prUrl}`);
+          console.log(`Opened PR: ${prUrl}`);
+          EOF

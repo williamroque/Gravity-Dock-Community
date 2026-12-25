@@ -4,7 +4,7 @@
   "description": "Dynamic PowerPoint-style slide decks, Markdown-to-slide parsing, Space Theme integration, live presentation preview, and PDF export.",
   "repo": "https://github.com/williamroque/GravityDock-Presentations",
   "ref": "v1.0.0",
-  "commit": "d9d69c944a3e1313698d237e19ad722a52928040",
+  "commit": "d9d69a0f3140f6af9b46918d7215ca00111d0fe5",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
