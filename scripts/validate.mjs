@@ -80,7 +80,11 @@ function validatePackages() {
     }
     seen.add(data.id);
     if (data.permissions.includes('shell:exec') || data.permissions.includes('fs:delete')) {
-      warn(scope, `declares high-risk permissions: ${data.permissions.join(', ')}`);
+      if (data.official) {
+        console.log(`INFO  [${scope}] official package declares high-risk permissions: ${data.permissions.join(', ')}`);
+      } else {
+        warn(scope, `declares high-risk permissions: ${data.permissions.join(', ')}`);
+      }
     }
   }
 }
