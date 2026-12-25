@@ -37,6 +37,17 @@ function buildPackageEntry(entry, workDir) {
     run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: pkgDir });
   }
 
+  // Some package lockfiles were generated against a local ../types symlink.
+  const typesDir = path.join(pkgDir, 'node_modules', '@gravitydock', 'types');
+  const typesEntry = path.join(typesDir, 'dist', 'index.js');
+  if (!fs.existsSync(typesEntry)) {
+    const pkgJson = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'));
+    const typesSpec = pkgJson.devDependencies?.['@gravitydock/types'] || pkgJson.dependencies?.['@gravitydock/types'] || 'latest';
+    fs.rmSync(typesDir, { recursive: true, force: true });
+    console.log(`Installing @gravitydock/types@${typesSpec} from npm (replacing missing local link)...`);
+    run('npm', ['install', '--no-save', '--ignore-scripts', '--no-audit', '--no-fund', `@gravitydock/types@${typesSpec}`], { cwd: pkgDir });
+  }
+
   run('npm', ['run', 'build'], { cwd: pkgDir });
 
   const builtFile = path.join(pkgDir, `${entry.id}.gdpkg`);
