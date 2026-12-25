@@ -4,7 +4,7 @@
   "description": "Integration with Ollama and Gemini for language modeling and embeddings.",
   "repo": "https://github.com/williamroque/GravityDock-LLM",
   "ref": "v1.0.0",
-  "commit": "af62be23b3ce3ff193f54957fc7b90d18f1b26d3",
+  "commit": "e5b0b4d7088fc1efcfb709c84de226626379f76c",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -16,5 +16,88 @@
   "minAppVersion": "1.1.0",
   "permissions": [
     "net:fetch"
+  ],
+  "nodes": [
+    {
+      "typeId": "llm.dataframe",
+      "displayName": "Generate Dataframe",
+      "description": "Generates structured dataframe rows from a prompt using an LLM constrained to an input schema.",
+      "category": "AI",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Content",
+          "type": "core:string"
+        },
+        {
+          "name": "Schema",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Dataframe",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "llm.embedding",
+      "displayName": "Generate Embedding",
+      "description": "Generates a numeric embedding vector for input text using Ollama or Gemini.",
+      "category": "AI",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Embedding",
+          "type": "core:array"
+        }
+      ]
+    },
+    {
+      "typeId": "llm.prompt",
+      "displayName": "Prompt Model",
+      "description": "Sends a prompt to an Ollama or Gemini language model and returns the text response.",
+      "category": "AI",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Result",
+          "type": "core:string"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    }
   ]
 }

@@ -4,7 +4,7 @@
   "description": "Excalidraw-based whiteboard and tools.",
   "repo": "https://github.com/williamroque/GravityDock-Whiteboard",
   "ref": "v1.0.0",
-  "commit": "5ed468a0883f9490b7c7343f9e92b4f2ea8aeae1",
+  "commit": "3d8d0d93dfe00ea3bdba93ac228f1ad02bc10b0a",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,34 @@
     "whiteboard"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "whiteboard:extractText",
+      "displayName": "Extract Whiteboard Text",
+      "description": "Extracts the text content of all text elements from a whiteboard as an array of strings.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "whiteboard:render",
+      "displayName": "Render Whiteboard",
+      "description": "Exports whiteboard data to an SVG render output using Excalidraw.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "whiteboard:editor",
+      "displayName": "Whiteboard",
+      "description": "Provides an interactive Excalidraw whiteboard canvas that syncs optional SVG inputs and outputs board data.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
+  ]
 }

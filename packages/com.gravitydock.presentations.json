@@ -4,7 +4,7 @@
   "description": "Dynamic PowerPoint-style slide decks, Markdown-to-slide parsing, Space Theme integration, live presentation preview, and PDF export.",
   "repo": "https://github.com/williamroque/GravityDock-Presentations",
   "ref": "v1.0.0",
-  "commit": "d9d69a0f3140f6af9b46918d7215ca00111d0fe5",
+  "commit": "6d9719975ee6558fabdd51643bd24a93ce222f06",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -16,5 +16,634 @@
   "minAppVersion": "1.1.0",
   "permissions": [
     "fs:read"
+  ],
+  "nodes": [
+    {
+      "typeId": "pres-grid-slide",
+      "displayName": "Card Grid Slide",
+      "description": "Builds a 3-column or 2x2 card grid slide from arrays of titles, bodies, and optional images.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Banner",
+          "type": "core:string"
+        },
+        {
+          "name": "Titles",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Bodies",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Images",
+          "type": "core:image-array | core:svg-array | core:path-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-combine-slides",
+      "displayName": "Combine Slides",
+      "description": "Concatenates multiple slide or slide-array inputs in order into a single slide array.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Slides",
+          "type": "presentations:slide-array"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-content-slide",
+      "displayName": "Content Slide",
+      "description": "Builds a content slide with a title, markdown body, optional footer, speaker notes, and surface style.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Body",
+          "type": "core:string"
+        },
+        {
+          "name": "Footer",
+          "type": "core:string"
+        },
+        {
+          "name": "Notes",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-interleave-slides",
+      "displayName": "Interleave Slides",
+      "description": "Alternates slides from two decks or slide arrays into a single combined slide array.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Deck A",
+          "type": "presentations:slide | presentations:slide-array"
+        },
+        {
+          "name": "Deck B",
+          "type": "presentations:slide | presentations:slide-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slides",
+          "type": "presentations:slide-array"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-media-slide",
+      "displayName": "Media Slide",
+      "description": "Builds a media slide with an image or SVG, title, caption, subcaption, and layout variant.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Image",
+          "type": "core:image | core:path | core:string | core:svg"
+        },
+        {
+          "name": "Caption",
+          "type": "core:string"
+        },
+        {
+          "name": "Subcaption",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-metrics-slide",
+      "displayName": "Metrics Slide",
+      "description": "Builds a metrics slide displaying KPI cards, stat rows, or a verdict from values, labels, and deltas.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Values",
+          "type": "core:string-array | core:number-array | core:string | core:number"
+        },
+        {
+          "name": "Labels",
+          "type": "core:string-array | core:string"
+        },
+        {
+          "name": "Deltas",
+          "type": "core:string-array | core:string"
+        },
+        {
+          "name": "Footnote",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-parse-markdown",
+      "displayName": "Parse Markdown Slide",
+      "description": "Parses markdown text into title, subtitle, body, sections, bullets, and speaker notes.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Markdown",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "core:string"
+        },
+        {
+          "name": "Body",
+          "type": "core:string"
+        },
+        {
+          "name": "Sections",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Bullets",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Notes",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-three-col-row",
+      "displayName": "Poster 3-Column Row",
+      "description": "Builds a poster row with three equal-width markdown columns.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Left",
+          "type": "core:string"
+        },
+        {
+          "name": "Center",
+          "type": "core:string"
+        },
+        {
+          "name": "Right",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-arrow-cell",
+      "displayName": "Poster Arrow Cell",
+      "description": "Builds a poster arrow cell with configurable start and end anchors, curve type, arrowheads, and styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Cell",
+          "type": "presentations:poster-cell"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-banner-row",
+      "displayName": "Poster Banner Row",
+      "description": "Builds a full-width centered markdown banner row for a poster slide.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-footer-row",
+      "displayName": "Poster Footer Row",
+      "description": "Builds a three-column poster footer row with left, center, and right markdown text.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Left",
+          "type": "core:string"
+        },
+        {
+          "name": "Center",
+          "type": "core:string"
+        },
+        {
+          "name": "Right",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-image-cell",
+      "displayName": "Poster Image Cell",
+      "description": "Builds a poster cell displaying an image, SVG, or render with configurable fit, alignment, and styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image | core:svg | core:render | core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cell",
+          "type": "presentations:poster-cell"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-markdown-cell",
+      "displayName": "Poster Markdown Cell",
+      "description": "Builds a poster cell rendering markdown content with configurable width, alignment, typography, and styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cell",
+          "type": "presentations:poster-cell"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-query-insights-row",
+      "displayName": "Poster Query + Insights Row",
+      "description": "Builds a two-cell poster row pairing a query render with markdown insights on either side.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Query",
+          "type": "core:query-render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-query-cell",
+      "displayName": "Poster Query Cell",
+      "description": "Builds a poster cell rendering a query-render visualization with configurable width, alignment, and styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Query",
+          "type": "core:query-render"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cell",
+          "type": "presentations:poster-cell"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-row",
+      "displayName": "Poster Row",
+      "description": "Builds a custom poster row by combining a dynamic number of poster cell inputs with row layout and styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-slide",
+      "displayName": "Poster Slide",
+      "description": "Builds a poster slide from dynamic poster row inputs with vertical space distribution and slide styling.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-split-row",
+      "displayName": "Poster Split Row",
+      "description": "Builds a two-cell poster row pairing an image or SVG with markdown content on either side.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image | core:svg | core:path | core:string"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-poster-title-row",
+      "displayName": "Poster Title Row",
+      "description": "Builds a poster header row with a title, optional subtitle, and optional side-aligned logo image.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "core:string"
+        },
+        {
+          "name": "Image",
+          "type": "core:image | core:svg | core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row",
+          "type": "presentations:poster-row"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-render",
+      "displayName": "Presentation Render",
+      "description": "Renders slides into a styled presentation deck using the configured title and theme variables.",
+      "category": "Presentations",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "Slides",
+          "type": "presentations:slide | presentations:slide-array"
+        },
+        {
+          "name": "Title",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Deck",
+          "type": "core:presentation"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-quote-slide",
+      "displayName": "Quote Slide",
+      "description": "Builds a quote slide with a quote, optional title, and attribution.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Quote",
+          "type": "core:string"
+        },
+        {
+          "name": "Attribution",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-section-slide",
+      "displayName": "Section Slide",
+      "description": "Builds a section divider slide with a title, subtitle, section number, and style variant.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "core:string"
+        },
+        {
+          "name": "Number",
+          "type": "core:string | core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-toc-slide",
+      "displayName": "Table of Contents Slide",
+      "description": "Builds a table of contents slide populated automatically from section slides or from manual items and pages.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Items",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Pages",
+          "type": "core:number-array | core:string-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-title-slide",
+      "displayName": "Title Slide",
+      "description": "Builds a title slide with a title, subtitle, kicker, author, optional image, and layout variant.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "core:string"
+        },
+        {
+          "name": "Kicker",
+          "type": "core:string"
+        },
+        {
+          "name": "Author",
+          "type": "core:string"
+        },
+        {
+          "name": "Image",
+          "type": "core:image | core:path | core:string | core:svg"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    },
+    {
+      "typeId": "pres-two-column-slide",
+      "displayName": "Two-Column Slide",
+      "description": "Builds a two-column slide supporting markdown, media, or query renders with configurable ratio and divider.",
+      "category": "Presentations",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Left",
+          "type": "core:string | core:image | core:query-render | core:svg | core:path"
+        },
+        {
+          "name": "Right",
+          "type": "core:string | core:image | core:query-render | core:svg | core:path"
+        },
+        {
+          "name": "Footer",
+          "type": "core:string"
+        },
+        {
+          "name": "Notes",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slide",
+          "type": "presentations:slide"
+        }
+      ]
+    }
   ]
 }

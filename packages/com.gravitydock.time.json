@@ -4,7 +4,7 @@
   "description": "Nodes for time-based events, scheduling, and calendar-accurate math.",
   "repo": "https://github.com/williamroque/GravityDock-Time",
   "ref": "v1.0.0",
-  "commit": "d2f7931f52244a586ffb355c20b19dc9c4171d74",
+  "commit": "dee744204fd6142918ec3df616c87d4aada4de38",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,232 @@
     "time"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "time-add-duration",
+      "displayName": "Add Duration",
+      "description": "Adds a duration object to a datetime value and outputs the new ISO timestamp.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        },
+        {
+          "name": "Duration",
+          "type": "time:duration"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-compare",
+      "displayName": "Compare Times",
+      "description": "Computes the elapsed duration between two datetimes and checks whether Time A is after Time B.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Time A",
+          "type": "time:datetime"
+        },
+        {
+          "name": "Time B",
+          "type": "time:datetime"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Duration",
+          "type": "time:duration"
+        },
+        {
+          "name": "A > B",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "time-current",
+      "displayName": "Current Time",
+      "description": "Outputs the current date and time as an ISO 8601 timestamp string.",
+      "category": "Time",
+      "nodeInterface": "execute",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-delay",
+      "displayName": "Delay",
+      "description": "Waits for the specified duration before outputting the resulting ISO timestamp.",
+      "category": "Time",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Duration",
+          "type": "time:duration"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-duration",
+      "displayName": "Duration",
+      "description": "Constructs a duration object from configured years, months, weeks, days, hours, minutes, and seconds.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Duration",
+          "type": "time:duration"
+        }
+      ]
+    },
+    {
+      "typeId": "time-extract-parts",
+      "displayName": "Extract Parts",
+      "description": "Extracts the year, month (1-12), day, hour, minute, and second from a datetime value.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Year",
+          "type": "core:number"
+        },
+        {
+          "name": "Month",
+          "type": "core:number"
+        },
+        {
+          "name": "Day",
+          "type": "core:number"
+        },
+        {
+          "name": "Hour",
+          "type": "core:number"
+        },
+        {
+          "name": "Minute",
+          "type": "core:number"
+        },
+        {
+          "name": "Second",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "time-format",
+      "displayName": "Format Date",
+      "description": "Formats a datetime value into a string using a date-fns format pattern.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Formatted",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "time-interval",
+      "displayName": "Interval",
+      "description": "Emits the current ISO timestamp repeatedly at a configurable millisecond interval while enabled.",
+      "category": "Time",
+      "nodeInterface": "event",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-parse",
+      "displayName": "Parse Date",
+      "description": "Parses a date string using a date-fns format pattern and outputs an ISO timestamp.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Date String",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-schedule",
+      "displayName": "Schedule",
+      "description": "Emits the current ISO timestamp on a recurring daily schedule for selected days of the week.",
+      "category": "Time",
+      "nodeInterface": "event",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    },
+    {
+      "typeId": "time-subtract-duration",
+      "displayName": "Subtract Duration",
+      "description": "Subtracts a duration object from a datetime value and outputs the new ISO timestamp.",
+      "category": "Time",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        },
+        {
+          "name": "Duration",
+          "type": "time:duration"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Time",
+          "type": "time:datetime"
+        }
+      ]
+    }
+  ]
 }

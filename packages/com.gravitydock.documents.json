@@ -4,7 +4,7 @@
   "description": "Universal semantic document abstraction (core:document) for reading, transforming, diffing, theming, previewing, and exporting documents.",
   "repo": "https://github.com/williamroque/GravityDock-Documents",
   "ref": "v1.0.0",
-  "commit": "5a80af1ba763ed119b366f99482a71d49f820a2d",
+  "commit": "b76ad4d61926ae0f8573c020d004c1ae3a0120e8",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -17,5 +17,250 @@
   "permissions": [
     "fs:read",
     "fs:write"
+  ],
+  "nodes": [
+    {
+      "typeId": "documents.applyChunks",
+      "displayName": "Apply Text Chunks",
+      "description": "Writes modified text chunks back into the corresponding blocks of a document.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.clean",
+      "displayName": "Clean & Normalize",
+      "description": "Drops empty paragraphs, optionally strips raw blocks, and normalizes smart quotes and spaces.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.create",
+      "displayName": "Create Document",
+      "description": "Creates a document from title, metadata, and Markdown body text.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.fromDataframe",
+      "displayName": "DataFrame to Table",
+      "description": "Converts a dataframe into a document containing a formatted table and optional caption.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.diff",
+      "displayName": "Diff Documents",
+      "description": "Compares two documents at word or block level and outputs a diff document, changes table, and summary.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.info",
+      "displayName": "Document Info",
+      "description": "Computes metadata, statistics, heading outline, and codec warnings for a document.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.extractImages",
+      "displayName": "Extract Images",
+      "description": "Extracts embedded image assets from a document along with their captions.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.extractText",
+      "displayName": "Extract Plain Text",
+      "description": "Extracts plain text and paragraph strings from a document, optionally including code and tables.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.extractSections",
+      "displayName": "Extract Sections",
+      "description": "Extracts document sections matching an optional heading regex at the selected heading level.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.extractItems",
+      "displayName": "Extract Structured Items",
+      "description": "Extracts links, code blocks, citations, equations, or footnotes from a document into a dataframe.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.extractTables",
+      "displayName": "Extract Tables",
+      "description": "Extracts all tables from a document into an array of dataframes with optional type coercion.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.filter",
+      "displayName": "Filter Blocks",
+      "description": "Keeps or drops document blocks matching a comma-separated list of block kinds.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.replace",
+      "displayName": "Find & Replace",
+      "description": "Finds and replaces text or regex matches across prose, headings, or all document blocks.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.toc",
+      "displayName": "Generate TOC",
+      "description": "Inserts a table of contents built from document headings up to a chosen depth.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.fromImage",
+      "displayName": "Image to Figure",
+      "description": "Wraps an image into a document containing a figure block and optional caption.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.insert",
+      "displayName": "Insert Content",
+      "description": "Inserts a document, Markdown text, dataframe, image, or query render at a chosen position.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.merge",
+      "displayName": "Merge Documents",
+      "description": "Combines multiple documents into one with optional separators, heading shifts, and a TOC.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.parse",
+      "displayName": "Parse Document",
+      "description": "Parses text in Markdown, HTML, LaTeX, Jupyter, JSON, or plain text format into a document.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.fromQueryRender",
+      "displayName": "Query Render to Document",
+      "description": "Converts a query render payload into a document.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.read",
+      "displayName": "Read Document",
+      "description": "Reads a document file from disk and decodes it with summary statistics and warnings.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.serialize",
+      "displayName": "Serialize Document",
+      "description": "Serializes a document to Markdown, HTML, LaTeX, Jupyter Notebook, JSON, or plain text.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.show",
+      "displayName": "Show Document",
+      "description": "Renders one or more documents as a styled preview with paginated, reader, diff, or AST views.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.chunks",
+      "displayName": "Slice Text Chunks",
+      "description": "Slices a document into an array of text chunks along with a metadata dataframe.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.split",
+      "displayName": "Split Document",
+      "description": "Splits a document into multiple documents by heading level, page break, or horizontal rule.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.template",
+      "displayName": "Template Fill",
+      "description": "Populates template placeholders in a document using input data and static JSON values.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.headings",
+      "displayName": "Transform Headings",
+      "description": "Shifts heading levels, auto-numbers sections, or fixes skipped heading hierarchy levels.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "documents.write",
+      "displayName": "Write Document",
+      "description": "Writes a document to disk as PDF, DOCX, HTML, Markdown, LaTeX, EPUB, IPYNB, JSON, or text.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
   ]
 }

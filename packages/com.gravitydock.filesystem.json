@@ -4,7 +4,7 @@
   "description": "Nodes for interacting with the local filesystem (reading, writing, watching, and path manipulation).",
   "repo": "https://github.com/williamroque/GravityDock-Filesystem",
   "ref": "v1.0.0",
-  "commit": "d7d9e2275ee13c0b82767d186a290a450cbc4ecb",
+  "commit": "4f14c54688f5b2ad249b93a4b1b640474ae0ccde",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -19,5 +19,214 @@
     "fs:write",
     "fs:manage",
     "fs:delete"
+  ],
+  "nodes": [
+    {
+      "typeId": "fs-choose-path",
+      "displayName": "Choose Path",
+      "description": "Outputs a selected file or directory path from a picker property.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-copy-file",
+      "displayName": "Copy File",
+      "description": "Copies one or more files or directories to a destination path or folder.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-current-directory",
+      "displayName": "Current Directory",
+      "description": "Outputs the current script directory, or the user home directory in the app.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-file-picker",
+      "displayName": "File Picker",
+      "description": "Opens a native open or save dialog and outputs the chosen path with basic metadata.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-stat",
+      "displayName": "File Stat",
+      "description": "Reads filesystem metadata such as type and size for a file or directory path.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-filter-files",
+      "displayName": "Filter Files",
+      "description": "Filters an array of file paths by glob patterns and an optional directories-only flag.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-find-files",
+      "displayName": "Find Files",
+      "description": "Searches a directory for files or folders matching include and exclude glob patterns.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-list-dir",
+      "displayName": "List Directory",
+      "description": "Lists entries inside a directory, optionally recursing into subdirectories.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-mkdir",
+      "displayName": "Make Directory",
+      "description": "Creates a directory at the given path, optionally creating parent folders.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-move-file",
+      "displayName": "Move File",
+      "description": "Moves one or more files or directories to a destination path or folder.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-move-to-trash",
+      "displayName": "Move to Trash",
+      "description": "Moves one or more files or directories to the system trash.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-path-basename",
+      "displayName": "Path Basename",
+      "description": "Extracts the final filename segment of a path, optionally stripping an extension.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-path-dirname",
+      "displayName": "Path Dirname",
+      "description": "Returns the parent directory portion of a file or folder path.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-path-extname",
+      "displayName": "Path Extname",
+      "description": "Extracts the file extension from a path.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-path-join",
+      "displayName": "Path Join",
+      "description": "Joins two path segments together using platform-aware separators.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-path-resolve",
+      "displayName": "Path Resolve",
+      "description": "Resolves two path segments into a normalized absolute path.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-read-file",
+      "displayName": "Read File",
+      "description": "Reads the text contents of a file from disk.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-read-pdf",
+      "displayName": "Read PDF Text",
+      "description": "Extracts plain text content from a PDF file on disk.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-unzip",
+      "displayName": "Unzip",
+      "description": "Extracts a zip archive into a destination directory with optional overwrite.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-watch-directory",
+      "displayName": "Watch Directory",
+      "description": "Watches a directory for filesystem changes and emits the affected path and event name.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-watch-file",
+      "displayName": "Watch File",
+      "description": "Watches a file for filesystem changes and emits its path and event name.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-write-file",
+      "displayName": "Write File",
+      "description": "Writes text content to a file path on disk.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "fs-zip",
+      "displayName": "Zip",
+      "description": "Compresses one or more files or directories into a zip archive.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
   ]
 }

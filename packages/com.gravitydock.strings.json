@@ -4,7 +4,7 @@
   "description": "Nodes for string manipulation, regex matching, templating, splitting, joining, and encoding.",
   "repo": "https://github.com/williamroque/GravityDock-Strings",
   "ref": "v1.0.0",
-  "commit": "cc6f7061bf98952c490a8865581583475cb133d6",
+  "commit": "7f8c1ad178bb80e14e26022f15cb08a6e36361df",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,595 @@
     "strings"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "string-base64-decode",
+      "displayName": "Base64 Decode",
+      "description": "Decodes a Base64 string into UTF-8 text and reports whether decoding succeeded.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Base64",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "string-base64-encode",
+      "displayName": "Base64 Encode",
+      "description": "Encodes a UTF-8 text string into its Base64 representation.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Base64",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-change-case",
+      "displayName": "Change Case",
+      "description": "Converts text to uppercase, lowercase, capitalize, title, camel, kebab, or snake case.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-concat",
+      "displayName": "Concatenate",
+      "description": "Concatenates two or more input strings into one string using an optional separator.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "String 1",
+          "type": "core:string"
+        },
+        {
+          "name": "String 2",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-contains",
+      "displayName": "Contains",
+      "description": "Checks whether text contains a substring and outputs the match flag and first index.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Search",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Found",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Index",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "string-ends-with",
+      "displayName": "Ends With",
+      "description": "Checks whether text ends with a given suffix with configurable case sensitivity.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Suffix",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Matches",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "string-join",
+      "displayName": "Join",
+      "description": "Joins an array of strings into a single string separated by a delimiter.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Delimiter",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-json-get",
+      "displayName": "JSON Get",
+      "description": "Reads a value from JSON text or data by dot/bracket path with optional type coercion and fallback default.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "JSON",
+          "type": "core:string | core:data"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "core:any"
+        },
+        {
+          "name": "Found",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-json-parse",
+      "displayName": "JSON Parse",
+      "description": "Parses a JSON string into structured data and reports success status and any parse error.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "JSON String",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:data"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-json-stringify",
+      "displayName": "JSON Stringify",
+      "description": "Serializes structured data into a JSON string with optional pretty-printing and configurable indentation.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:data"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "JSON String",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-json-to-dataframe",
+      "displayName": "JSON to Dataframe",
+      "description": "Converts a JSON array or object (optionally at a path) into a dataframe with optional nested-object flattening.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "JSON",
+          "type": "core:string | core:data"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Row Count",
+          "type": "core:number"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-pad",
+      "displayName": "Pad",
+      "description": "Pads the start or end of text to a target length using a specified pad string.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Target Length",
+          "type": "core:number"
+        },
+        {
+          "name": "Pad String",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-regex-match",
+      "displayName": "Regex Match",
+      "description": "Matches text against a regular expression and outputs match status, full match, all matches, and named groups.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Pattern",
+          "type": "core:string"
+        },
+        {
+          "name": "Flags",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Matched",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Full Match",
+          "type": "core:string"
+        },
+        {
+          "name": "Matches",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Groups",
+          "type": "core:data"
+        }
+      ]
+    },
+    {
+      "typeId": "string-replace",
+      "displayName": "Replace",
+      "description": "Replaces literal or regex matches in text with optional global and case-sensitivity settings.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Search",
+          "type": "core:string"
+        },
+        {
+          "name": "Replace",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-slice",
+      "displayName": "Slice",
+      "description": "Extracts a substring between a start index and an optional end index.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Start",
+          "type": "core:number"
+        },
+        {
+          "name": "End",
+          "type": "core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-split",
+      "displayName": "Split",
+      "description": "Splits text by a literal or regex delimiter into a string array with optional trimming and empty-item filtering.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Delimiter",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Array",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "string-split-lines",
+      "displayName": "Split Lines",
+      "description": "Splits text on line breaks into a string array with optional trimming and empty-line removal.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Lines",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "string-starts-with",
+      "displayName": "Starts With",
+      "description": "Checks whether text starts with a given prefix with configurable case sensitivity.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Prefix",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Matches",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "string-metrics",
+      "displayName": "String Metrics",
+      "description": "Computes the character length, word count, and line count of a text string.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Length",
+          "type": "core:number"
+        },
+        {
+          "name": "Word Count",
+          "type": "core:number"
+        },
+        {
+          "name": "Line Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "string-template",
+      "displayName": "Template",
+      "description": "Interpolates input values into a text template using placeholders like {1} or {value_1}, supporting array vectorization.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Value 1",
+          "type": "core:any"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-trim",
+      "displayName": "Trim",
+      "description": "Trims whitespace from the start, end, or both ends of text and optionally collapses internal spaces.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-unpack-json",
+      "displayName": "Unpack JSON",
+      "description": "Unpacks fields from a JSON object into individual output ports in auto-discovery or pinned mode, plus remaining keys.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "JSON",
+          "type": "core:string | core:data"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Rest",
+          "type": "core:data"
+        },
+        {
+          "name": "Missing",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-url-decode",
+      "displayName": "URL Decode",
+      "description": "Decodes a percent-encoded URL component or full URI back into plain text.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Encoded",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "string-url-encode",
+      "displayName": "URL Encode",
+      "description": "Percent-encodes a string as a URL component or full URI.",
+      "category": "Strings",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Encoded",
+          "type": "core:string"
+        }
+      ]
+    }
+  ]
 }

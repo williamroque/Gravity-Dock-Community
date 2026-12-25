@@ -4,7 +4,7 @@
   "description": "Computer Algebra System, numerical evaluation, linear algebra, and robust LaTeX rendering.",
   "repo": "https://github.com/williamroque/GravityDock-Math",
   "ref": "v1.0.0",
-  "commit": "d5fa66aec41473b569ef153b9a54bcafe90ae095",
+  "commit": "62f6c3f829b88b019f40032a9d73ba53d7d06eb9",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,349 @@
     "math"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "math-algebra",
+      "displayName": "Algebra",
+      "description": "Simplifies, expands, factors, decomposes partial fractions, or completes the square symbolically.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-array-op",
+      "displayName": "Array Math",
+      "description": "Applies element-wise arithmetic, power, modulo, min/max, atan2, hypot, or log operations to a number array.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-array-reduce",
+      "displayName": "Array Reduce",
+      "description": "Computes reductions, norms, cumulative ops, differences, gradients, integrals, clamping, or range remapping on an array.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-combinatorics",
+      "displayName": "Combinatorics",
+      "description": "Computes combinations, permutations, factorial, gamma, Stirling S2, Bell, or Catalan numbers.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-complex",
+      "displayName": "Complex Number",
+      "description": "Constructs and operates on complex numbers in Cartesian or polar form, outputting components and string.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-differentiate",
+      "displayName": "Differentiate",
+      "description": "Computes the symbolic derivative of an expression to a specified order.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-eigen",
+      "displayName": "Eigenvalues",
+      "description": "Computes real and imaginary eigenvalues and eigenvectors of a square matrix.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-evaluate-dataframe",
+      "displayName": "Evaluate — Dataframe",
+      "description": "Evaluates a math expression across rows of a dataframe, array, or scalar and appends a result column.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-evaluate-scalar",
+      "displayName": "Evaluate — Scalar",
+      "description": "Evaluates a scalar math formula with dynamically bound numeric variable inputs.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-expression-to-latex",
+      "displayName": "Expression to LaTeX",
+      "description": "Converts a math expression or matrix into raw LaTeX and Markdown-wrapped math strings.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-fft",
+      "displayName": "FFT / IFFT",
+      "description": "Computes forward FFT or inverse IFFT with magnitude, phase, frequencies, and a dataframe.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-integrate",
+      "displayName": "Integrate",
+      "description": "Computes indefinite symbolic integrals or definite symbolic/numerical integrals.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-interpolate",
+      "displayName": "Interpolate",
+      "description": "Interpolates Y values at query X points using linear or cubic spline interpolation.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-latex-render",
+      "displayName": "LaTeX Render",
+      "description": "Renders a LaTeX string, expression, or matrix into an SVG via MathJax.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-latex-template",
+      "displayName": "LaTeX Template",
+      "description": "Substitutes dynamic inputs into a LaTeX template with an optional equation environment wrapper.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-latex-to-expression",
+      "displayName": "LaTeX to Expression",
+      "description": "Extracts LaTeX math blocks from text or Markdown and converts them into math expressions.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-limit",
+      "displayName": "Limit",
+      "description": "Computes two-sided or one-sided symbolic limits of an expression as a variable approaches a point.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-linspace",
+      "displayName": "Linspace",
+      "description": "Generates an evenly spaced numeric array between start and end values.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-logspace",
+      "displayName": "Logspace",
+      "description": "Generates a logarithmically spaced numeric array over a base and exponent range.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-constant",
+      "displayName": "Math Constant",
+      "description": "Outputs a selected mathematical constant (pi, e, tau, phi, roots, logs, or infinity) scaled by a multiplier.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-expression",
+      "displayName": "Math Expression",
+      "description": "Parses a mathematical expression string and outputs the expression object with its free variables.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-function",
+      "displayName": "Math Function",
+      "description": "Applies a unary math function (trig, hyperbolic, log, rounding, gamma, or erf) to a number or array.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix",
+      "displayName": "Matrix",
+      "description": "Constructs a 2D numeric matrix from text, arrays, dataframes, or matrices with optional reshaping.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-decompose",
+      "displayName": "Matrix Decompose",
+      "description": "Computes LU, QR, or Cholesky decompositions of a matrix.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-manipulate",
+      "displayName": "Matrix Manipulate",
+      "description": "Extracts rows, columns, or slices, reshapes, stacks, flattens, or converts matrices to dataframes.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-operation",
+      "displayName": "Matrix Operation",
+      "description": "Performs matrix addition, subtraction, multiplication, Kronecker, element-wise, dot, or cross products.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-property",
+      "displayName": "Matrix Property",
+      "description": "Computes determinant, trace, rank, norms, condition number, dimensions, or symmetry of a matrix.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-transform",
+      "displayName": "Matrix Transform",
+      "description": "Computes transpose, inverse, pseudoinverse, matrix power, RREF, negation, abs, or row/column normalization.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-meshgrid",
+      "displayName": "Meshgrid",
+      "description": "Generates 2D X and Y coordinate grids and a flattened dataframe from X and Y arrays.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-number-theory",
+      "displayName": "Number Theory",
+      "description": "Computes GCD, LCM, primality, prime factorization, divisors, or modular exponentiation.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-numerical-solve",
+      "displayName": "Numerical Solve",
+      "description": "Finds a root, minimum, or maximum of a function numerically on a bounded interval.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-ode-solve",
+      "displayName": "ODE Solver (RK4)",
+      "description": "Solves a first-order ODE dy/dx = f(x, y) numerically using fourth-order Runge-Kutta (RK4).",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-solve",
+      "displayName": "Solve",
+      "description": "Solves one or more symbolic equations for the requested variables, returning symbolic and numeric roots.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-solve",
+      "displayName": "Solve Linear System",
+      "description": "Solves a linear system Ax = b for x using LU decomposition.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-matrix-special",
+      "displayName": "Special Matrix",
+      "description": "Generates identity, zero, ones, diagonal, constant, or Hilbert matrices.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-substitute",
+      "displayName": "Substitute",
+      "description": "Substitutes a variable and optional extra bindings into a symbolic expression.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-summation",
+      "displayName": "Summation / Product",
+      "description": "Computes a finite summation or product of a term expression with partial results.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "math-taylor",
+      "displayName": "Taylor Series",
+      "description": "Computes a symbolic Taylor series polynomial and its coefficients around a center point.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
+  ]
 }

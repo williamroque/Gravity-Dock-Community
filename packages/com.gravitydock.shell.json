@@ -4,7 +4,7 @@
   "description": "Composable shell execution, parameterized scripts, environment contexts, and live terminal streaming.",
   "repo": "https://github.com/williamroque/GravityDock-Shell",
   "ref": "v1.0.0",
-  "commit": "3cf496ffdbee0e5efc5ad9b6b361b010fa9c7268",
+  "commit": "6bbd21f6c6a3f7a8099bfb2447a56352d0f8fdf4",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -20,5 +20,124 @@
     "fs:write",
     "fs:manage",
     "fs:delete"
+  ],
+  "nodes": [
+    {
+      "typeId": "shell-pipe",
+      "displayName": "Pipe",
+      "description": "Pipes stdout from one shell command into stdin of a second command and returns combined execution results and terminal output.",
+      "category": "Shell",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Command 1",
+          "type": "core:string"
+        },
+        {
+          "name": "Command 2",
+          "type": "core:string"
+        },
+        {
+          "name": "Env",
+          "type": "shell:env"
+        },
+        {
+          "name": "Stdin",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stdout",
+          "type": "core:string"
+        },
+        {
+          "name": "stderr",
+          "type": "core:string"
+        },
+        {
+          "name": "exitCode",
+          "type": "core:number"
+        },
+        {
+          "name": "success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "durationMs",
+          "type": "core:number"
+        },
+        {
+          "name": "Terminal",
+          "type": "core:terminal"
+        }
+      ]
+    },
+    {
+      "typeId": "shell-run",
+      "displayName": "Run",
+      "description": "Executes a shell or direct command with optional placeholder inputs, outputs, stdin, and environment settings.",
+      "category": "Shell",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Env",
+          "type": "shell:env"
+        },
+        {
+          "name": "Stdin",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stdout",
+          "type": "core:string"
+        },
+        {
+          "name": "stderr",
+          "type": "core:string"
+        },
+        {
+          "name": "exitCode",
+          "type": "core:number"
+        },
+        {
+          "name": "success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "durationMs",
+          "type": "core:number"
+        },
+        {
+          "name": "Terminal",
+          "type": "core:terminal"
+        }
+      ]
+    },
+    {
+      "typeId": "shell-env",
+      "displayName": "Shell Env",
+      "description": "Builds a reusable shell environment object with working directory, Python interpreter, and merged environment variables.",
+      "category": "Shell",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "CWD",
+          "type": "core:path | core:string"
+        },
+        {
+          "name": "Env",
+          "type": "shell:env"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Env",
+          "type": "shell:env"
+        }
+      ]
+    }
   ]
 }

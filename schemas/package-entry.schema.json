@@ -44,6 +44,46 @@
           "query:write"
         ]
       }
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["typeId", "displayName"],
+        "additionalProperties": false,
+        "properties": {
+          "typeId": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "description": { "type": "string", "maxLength": 300 },
+          "category": { "type": "string", "maxLength": 80 },
+          "nodeInterface": { "enum": ["normal", "execute", "render", "event", "interactive"] },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" }
+              }
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

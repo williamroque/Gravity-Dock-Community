@@ -4,7 +4,7 @@
   "description": "Fetch web pages, extract structured data, and convert HTML to PDF.",
   "repo": "https://github.com/williamroque/GravityDock-Web",
   "ref": "v1.1.0",
-  "commit": "44a00a4bc9cc5fc83529366c1da4a754ee161bd5",
+  "commit": "0ed0f220ae5304e1deffc119966583714ff476ca",
   "version": "1.1.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -18,5 +18,380 @@
     "net:fetch",
     "fs:read",
     "fs:write"
+  ],
+  "nodes": [
+    {
+      "typeId": "web.as-pdf",
+      "displayName": "As PDF",
+      "description": "Renders HTML content or a fetched URL into a PDF document with configurable page layout, headers, footers, and optional file save.",
+      "category": "Export",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string | core:render"
+        },
+        {
+          "name": "URL",
+          "type": "core:string"
+        },
+        {
+          "name": "Path",
+          "type": "core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PDF",
+          "type": "core:string"
+        },
+        {
+          "name": "Path",
+          "type": "core:path"
+        },
+        {
+          "name": "Pages",
+          "type": "core:number"
+        },
+        {
+          "name": "Size",
+          "type": "core:number"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "web.extract-attribute",
+      "displayName": "Extract Attribute",
+      "description": "Extracts the specified attribute value from HTML elements matching a CSS selector.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "Selector",
+          "type": "core:string"
+        },
+        {
+          "name": "Attribute",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "First Value",
+          "type": "core:string"
+        },
+        {
+          "name": "All Values",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "web.extract-images",
+      "displayName": "Extract Images",
+      "description": "Extracts image elements from HTML, resolves their URLs against a base URL, and outputs URLs and metadata as a dataframe.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "Base URL",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image URLs",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Image Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "web.extract-links",
+      "displayName": "Extract Links",
+      "description": "Extracts anchor links from HTML with optional filtering, deduplication, and URL resolution into a list and dataframe.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "Base URL",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "URLs",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Link Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "web.query-selector",
+      "displayName": "Query Selector",
+      "description": "Queries HTML with a CSS selector and returns the first and all matching elements' text, inner HTML, and match count.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "Selector",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "First Text",
+          "type": "core:string"
+        },
+        {
+          "name": "First HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "All Text",
+          "type": "core:string-array"
+        },
+        {
+          "name": "All HTML",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "web.build-url",
+      "displayName": "Build URL",
+      "description": "Builds a URL by appending query parameters from text or a dataframe and outputs its href, origin, pathname, and search.",
+      "category": "Requests",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Base URL",
+          "type": "core:string"
+        },
+        {
+          "name": "Query Params",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "URL",
+          "type": "core:string"
+        },
+        {
+          "name": "Origin",
+          "type": "core:string"
+        },
+        {
+          "name": "Pathname",
+          "type": "core:string"
+        },
+        {
+          "name": "Search",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "web.fetch-page",
+      "displayName": "Fetch Page",
+      "description": "Sends an HTTP request to a URL with configurable method, headers, body, and user agent, returning the body, status, and headers.",
+      "category": "Requests",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "URL",
+          "type": "core:string"
+        },
+        {
+          "name": "Headers",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Body",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        },
+        {
+          "name": "Status",
+          "type": "core:number"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Headers",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "web.extract-article",
+      "displayName": "Extract Article",
+      "description": "Extracts the main article text, title, and word count from HTML while stripping boilerplate selectors.",
+      "category": "Semantic",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        },
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Word Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "web.extract-metadata",
+      "displayName": "Extract Metadata",
+      "description": "Extracts title, description, canonical URL, favicon, Open Graph, and Twitter Card metadata from HTML into a dataframe.",
+      "category": "Semantic",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Metadata",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Description",
+          "type": "core:string"
+        },
+        {
+          "name": "Image",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "web.html-table-to-dataframe",
+      "displayName": "HTML Table to Dataframe",
+      "description": "Parses an HTML table selected by CSS selector into a dataframe with optional header detection and number inference.",
+      "category": "Structured",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Dataframe",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Row Count",
+          "type": "core:number"
+        },
+        {
+          "name": "Error",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "web.schema-scraper",
+      "displayName": "Schema Scraper",
+      "description": "Scrapes repeating HTML containers into a dataframe of records using a line-based field selector and attribute schema.",
+      "category": "Structured",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "HTML",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Records",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    }
   ]
 }

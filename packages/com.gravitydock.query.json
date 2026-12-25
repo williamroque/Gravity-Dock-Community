@@ -4,7 +4,7 @@
   "description": "Interop nodes for Gravity Dock strict records, live queries, and query renderers.",
   "repo": "https://github.com/williamroque/GravityDock-Query",
   "ref": "v1.0.0",
-  "commit": "b32cfd571f401452920f84c10666d894e2b8cee7",
+  "commit": "5e752235d708c0361a4ef6c7ce08ae0308be105f",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -16,5 +16,353 @@
   "minAppVersion": "1.1.0",
   "permissions": [
     "query"
+  ],
+  "nodes": [
+    {
+      "typeId": "query-append-free-note",
+      "displayName": "Append to Free Note",
+      "description": "Appends, prepends, or inserts markdown and image cells into an existing free note.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Markdown",
+          "type": "core:string | core:string-array"
+        },
+        {
+          "name": "Image",
+          "type": "core:image | core:image-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell IDs",
+          "type": "core:string-array"
+        }
+      ]
+    },
+    {
+      "typeId": "query-build-record",
+      "displayName": "Build Record",
+      "description": "Builds a typed record object matching a selected strict template schema and optional column subset.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "title",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        }
+      ]
+    },
+    {
+      "typeId": "query-create-free-note",
+      "displayName": "Create Free Note",
+      "description": "Creates a new free note in a project with optional markdown and image cells.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Title",
+          "type": "core:string"
+        },
+        {
+          "name": "Markdown",
+          "type": "core:string | core:string-array"
+        },
+        {
+          "name": "Image",
+          "type": "core:image | core:image-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell IDs",
+          "type": "core:string-array"
+        }
+      ]
+    },
+    {
+      "typeId": "query-create-record",
+      "displayName": "Create Record",
+      "description": "Validates one or more typed records against a strict template and saves them in the database.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        },
+        {
+          "name": "ID",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "query-delete-free-note-cell",
+      "displayName": "Delete Free Note Cell",
+      "description": "Deletes a cell from a free note by cell ID or fallback cell index.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell Index",
+          "type": "core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Deleted Cell ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Deleted",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "query-edit-free-note-cell",
+      "displayName": "Edit Free Note Cell",
+      "description": "Replaces a free note cell's markdown or image content, or appends to a markdown cell.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell Index",
+          "type": "core:number"
+        },
+        {
+          "name": "Markdown",
+          "type": "core:string"
+        },
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Note ID",
+          "type": "core:string"
+        },
+        {
+          "name": "Cell ID",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "query-from-dataframe",
+      "displayName": "From Dataframe",
+      "description": "Converts dataframe rows into typed records validated against a selected strict template schema.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Records",
+          "type": "core:typed-record-array"
+        },
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "query-get-by-id",
+      "displayName": "Get by ID",
+      "description": "Fetches one or more records by ID with an optional strict template filter.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "ID",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        },
+        {
+          "name": "Found",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "query-read-free-note",
+      "displayName": "Read Free Note",
+      "description": "Reads a free note and outputs its markdown cells, images, query renders, and cell IDs.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Markdown",
+          "type": "core:string-array"
+        },
+        {
+          "name": "Images",
+          "type": "core:image-array"
+        },
+        {
+          "name": "Query Renders",
+          "type": "core:query-render-array"
+        },
+        {
+          "name": "Cell IDs",
+          "type": "core:string-array"
+        }
+      ]
+    },
+    {
+      "typeId": "query-render",
+      "displayName": "Render Query",
+      "description": "Wraps dataframe data into a query render object using the selected view type and field mappings.",
+      "category": "Query",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Render",
+          "type": "core:query-render"
+        }
+      ]
+    },
+    {
+      "typeId": "query-run",
+      "displayName": "Run Query",
+      "description": "Queries records for a strict template and project, returning a dataframe, typed records, and count.",
+      "category": "Query",
+      "nodeInterface": "execute",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Records",
+          "type": "core:typed-record-array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "query-show-render",
+      "displayName": "Show Query Render",
+      "description": "Displays one or more query render objects directly in the node.",
+      "category": "Query",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "Render",
+          "type": "core:query-render | core:query-render-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Render",
+          "type": "core:query-render"
+        }
+      ]
+    },
+    {
+      "typeId": "query-unpack-record",
+      "displayName": "Unpack Record",
+      "description": "Unpacks one or more typed records into dynamic output pins for metadata and template fields.",
+      "category": "Query",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "typeId": "query-watch-template",
+      "displayName": "Watch Template",
+      "description": "Listens for changes on a strict template and emits the affected record, ID, and action.",
+      "category": "Query",
+      "nodeInterface": "event",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Record",
+          "type": "core:typed-record"
+        },
+        {
+          "name": "RecordId",
+          "type": "core:string"
+        },
+        {
+          "name": "Action",
+          "type": "core:string"
+        }
+      ]
+    }
   ]
 }

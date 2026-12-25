@@ -61,6 +61,7 @@ jobs:
           import fs from 'node:fs';
           import os from 'node:os';
           import path from 'node:path';
+          import { extractPackageNodes } from './scripts/lib/extractNodes.mjs';
 
           const eventName = process.env.EVENT_NAME;
           const issueNumber = process.env.ISSUE_NUMBER;
@@ -154,6 +155,7 @@ jobs:
             official: existing?.official ?? false,
             minAppVersion: manifest.minAppVersion || existing?.minAppVersion || '1.1.0',
             permissions: newPerms,
+            nodes: extractPackageNodes(tmpDir),
           };
 
           fs.writeFileSync(entryPath, JSON.stringify(nextEntry, null, 2) + '\n');

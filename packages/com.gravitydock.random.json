@@ -4,7 +4,7 @@
   "description": "Nodes for seeded PRNG, random numbers, booleans, array shuffling, sampling, weighted choice, splitting, UUIDs, and random strings.",
   "repo": "https://github.com/williamroque/GravityDock-Random",
   "ref": "v1.0.0",
-  "commit": "e4e9e4f146e748d4fbd9be6c505527ef218f9a3e",
+  "commit": "cf5da2bb78a67acf0aa200998ce28d2fdaec8577",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,296 @@
     "random"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "random:shuffle",
+      "displayName": "Array Shuffle",
+      "description": "Shuffles the elements of an array in random order using an optional seed.",
+      "category": "Random / Arrays",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Shuffled",
+          "type": "core:array"
+        }
+      ]
+    },
+    {
+      "typeId": "random:choice",
+      "displayName": "Random Choice",
+      "description": "Selects a random item and its index from an array using an optional seed.",
+      "category": "Random / Arrays",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Item",
+          "type": "core:data"
+        },
+        {
+          "name": "Index",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "random:sample",
+      "displayName": "Random Sample",
+      "description": "Samples a specified number of items from an array with optional weights, replacement, and seed.",
+      "category": "Random / Arrays",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        },
+        {
+          "name": "Weights",
+          "type": "core:number-array"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Sample",
+          "type": "core:array"
+        }
+      ]
+    },
+    {
+      "typeId": "random:split",
+      "displayName": "Random Split",
+      "description": "Splits an array into two subsets by ratio, optionally shuffling before splitting.",
+      "category": "Random / Arrays",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        },
+        {
+          "name": "Ratio",
+          "type": "core:number"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "First",
+          "type": "core:array"
+        },
+        {
+          "name": "Second",
+          "type": "core:array"
+        }
+      ]
+    },
+    {
+      "typeId": "random:weighted_choice",
+      "displayName": "Weighted Choice",
+      "description": "Selects an item and its index from an array based on parallel probability weights.",
+      "category": "Random / Arrays",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Items",
+          "type": "core:array"
+        },
+        {
+          "name": "Weights",
+          "type": "core:number-array"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Item",
+          "type": "core:data"
+        },
+        {
+          "name": "Index",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "random:string",
+      "displayName": "Random String",
+      "description": "Generates a random string of the given length from a preset or custom character set.",
+      "category": "Random / Identifiers",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Length",
+          "type": "core:number"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "random:uuid",
+      "displayName": "UUID",
+      "description": "Generates a UUID v4 identifier using an optional seed for reproducibility.",
+      "category": "Random / Identifiers",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UUID",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "random:boolean",
+      "displayName": "Random Boolean",
+      "description": "Generates a random boolean that returns true with the configured probability.",
+      "category": "Random / Numbers",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Probability",
+          "type": "core:number"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:boolean"
+        }
+      ]
+    },
+    {
+      "typeId": "random:number",
+      "displayName": "Random Number",
+      "description": "Generates a random float in [min, max) or integer in [min, max] using an optional seed.",
+      "category": "Random / Numbers",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Min",
+          "type": "core:number"
+        },
+        {
+          "name": "Max",
+          "type": "core:number"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "random:number_array",
+      "displayName": "Random Number Array",
+      "description": "Generates an array of random floats or integers within a range, with optional unique integers.",
+      "category": "Random / Numbers",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Count",
+          "type": "core:number"
+        },
+        {
+          "name": "Min",
+          "type": "core:number"
+        },
+        {
+          "name": "Max",
+          "type": "core:number"
+        },
+        {
+          "name": "Seed",
+          "type": "core:number | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Values",
+          "type": "core:number-array"
+        }
+      ]
+    },
+    {
+      "typeId": "random:seed",
+      "displayName": "Seed",
+      "description": "Generates a numeric seed from a base seed, salt, or cryptographic randomness for reproducible workflows.",
+      "category": "Random / Seed",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Base Seed",
+          "type": "core:number | core:string"
+        },
+        {
+          "name": "Salt",
+          "type": "core:string | core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Seed",
+          "type": "core:number"
+        }
+      ]
+    }
+  ]
 }

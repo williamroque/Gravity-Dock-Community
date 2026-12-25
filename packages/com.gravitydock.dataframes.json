@@ -4,7 +4,7 @@
   "description": "Nodes for tabular data manipulation, filtering, and analysis using Arquero.",
   "repo": "https://github.com/williamroque/GravityDock-Dataframes",
   "ref": "v1.0.1",
-  "commit": "63ecc455e0b3150cb07b56f1f8b082d403c007e1",
+  "commit": "69947d7725b54787afd6ed8cf2d620ab8c761d51",
   "version": "1.0.1",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -17,5 +17,654 @@
   "permissions": [
     "fs:read",
     "fs:write"
+  ],
+  "nodes": [
+    {
+      "typeId": "concat",
+      "displayName": "Concat",
+      "description": "Concatenates two dataframes either vertically by rows or horizontally by columns.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data 1",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Data 2",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "describe",
+      "displayName": "Describe (Summary)",
+      "description": "Computes count, mean, standard deviation, min, and max for every numeric column.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "groupBy",
+      "displayName": "Group By & Aggregate",
+      "description": "Groups rows by selected columns and computes Arquero rollup aggregations.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "merge",
+      "displayName": "Merge (Join)",
+      "description": "Joins two dataframes on shared key columns using inner, left, right, outer, anti, or semi join.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Left Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Right Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "pivot",
+      "displayName": "Pivot (Wide to Long)",
+      "description": "Unpivots non-ID columns into key-value rows to reshape a dataframe from wide to long.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "tableInfo",
+      "displayName": "Table Info",
+      "description": "Outputs the row count, column count, and column names of a dataframe.",
+      "category": "Analytics",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Row Count",
+          "type": "number"
+        },
+        {
+          "name": "Column Count",
+          "type": "number"
+        },
+        {
+          "name": "Columns",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "typeId": "deduplicateAngular",
+      "displayName": "Deduplicate (Angular)",
+      "description": "Removes duplicate coordinate rows within an angular separation tolerance on the sphere.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Tolerance",
+          "type": "core:number | core:quantity | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "deduplicateExact",
+      "displayName": "Deduplicate (Exact)",
+      "description": "Removes rows with exact duplicate values across all or selected columns, keeping first or last.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "deduplicateTolerance",
+      "displayName": "Deduplicate (Tolerance)",
+      "description": "Removes duplicate rows whose numeric or unit-bearing values match within a tolerance.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Tolerance",
+          "type": "core:number | core:quantity | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "dropDuplicates",
+      "displayName": "Drop Duplicates",
+      "description": "Drops duplicate rows across all or selected columns, keeping the first occurrence.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "filterRows",
+      "displayName": "Filter Rows",
+      "description": "Filters dataframe rows using a JavaScript expression evaluated against each row.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "handleMissingValues",
+      "displayName": "Handle Missing Values",
+      "description": "Drops rows containing null or NaN values or fills them with a specified value.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "sortRows",
+      "displayName": "Sort Rows",
+      "description": "Sorts dataframe rows by one or more columns in ascending or descending order.",
+      "category": "Cleaning",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "fromArray",
+      "displayName": "From Array",
+      "description": "Converts an array into a two-column dataframe with index and value columns.",
+      "category": "Creation",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "asMarkdown",
+      "displayName": "As Markdown",
+      "description": "Formats a dataframe as a Markdown table with optional row and decimal digit limits.",
+      "category": "I/O",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Markdown",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "readCsv",
+      "displayName": "Read CSV",
+      "description": "Reads a CSV file from disk into a dataframe using the specified header and delimiter settings.",
+      "category": "I/O",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "core:path"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "readExcel",
+      "displayName": "Read Excel",
+      "description": "Reads an Excel workbook and outputs the selected sheet, all sheets, and sheet names.",
+      "category": "I/O",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "core:path"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Selected Sheet",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "All Sheets",
+          "type": "core:dataframe-array"
+        },
+        {
+          "name": "Sheet Names",
+          "type": "core:string-array"
+        }
+      ]
+    },
+    {
+      "typeId": "writeCsv",
+      "displayName": "Write CSV",
+      "description": "Writes a dataframe to a CSV file on disk with configurable delimiter and append mode.",
+      "category": "I/O",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Path",
+          "type": "core:path"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "typeId": "writeExcel",
+      "displayName": "Write Excel",
+      "description": "Writes a dataframe to an Excel (.xlsx) workbook under the specified sheet name.",
+      "category": "I/O",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Path",
+          "type": "core:path"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "typeId": "writeJson",
+      "displayName": "Write JSON",
+      "description": "Writes a dataframe to a JSON file as an array of row objects or column arrays.",
+      "category": "I/O",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "typeId": "showTable",
+      "displayName": "Show Table",
+      "description": "Renders a dataframe as an interactive table preview.",
+      "category": "Render",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "typeId": "castType",
+      "displayName": "Cast Type",
+      "description": "Converts values in a dataframe column to string, number, boolean, or date type.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "dropColumns",
+      "displayName": "Drop Columns",
+      "description": "Removes the specified comma-separated columns from a dataframe.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "extractColumn",
+      "displayName": "Extract Column",
+      "description": "Extracts all values from a single dataframe column into an array.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Array",
+          "type": "core:array"
+        }
+      ]
+    },
+    {
+      "typeId": "mutateColumn",
+      "displayName": "Mutate Column",
+      "description": "Creates or updates a column by evaluating a JavaScript expression for each row.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "packColumns",
+      "displayName": "Pack Columns",
+      "description": "Combines up to five input arrays into a dataframe using the provided column names.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Col 1",
+          "type": "core:array"
+        },
+        {
+          "name": "Col 2",
+          "type": "core:array"
+        },
+        {
+          "name": "Col 3",
+          "type": "core:array"
+        },
+        {
+          "name": "Col 4",
+          "type": "core:array"
+        },
+        {
+          "name": "Col 5",
+          "type": "core:array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "parseLocaleNumber",
+      "displayName": "Parse Locale Number",
+      "description": "Parses formatted number strings in a column using custom thousands and decimal separators.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "renameColumns",
+      "displayName": "Rename Columns",
+      "description": "Renames dataframe columns using a comma-separated list of old:new pairs.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "selectColumns",
+      "displayName": "Select Columns",
+      "description": "Keeps only the specified comma-separated columns from a dataframe.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "setHeader",
+      "displayName": "Set Header Row",
+      "description": "Promotes a chosen row to column headers and slices off rows up through that row.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "sliceRows",
+      "displayName": "Slice Rows",
+      "description": "Extracts a contiguous slice of rows from a dataframe by start and optional end index.",
+      "category": "Wrangling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Start",
+          "type": "core:number"
+        },
+        {
+          "name": "End",
+          "type": "core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "dataframes:tableEditor",
+      "displayName": "Table Editor",
+      "description": "Provides an interactive spreadsheet editor that outputs its edited table as a dataframe.",
+      "category": "Wrangling",
+      "nodeInterface": "interactive",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    }
   ]
 }

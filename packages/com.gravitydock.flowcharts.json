@@ -4,7 +4,7 @@
   "description": "Standard flowchart nodes and rendering capabilities.",
   "repo": "https://github.com/williamroque/GravityDock-Flowcharts",
   "ref": "v1.0.0",
-  "commit": "1dde8dae90eda4e4b9fa2fd5a50b1867c728d791",
+  "commit": "47513823e627b9fd520e1dc6dd746fde0e3cd996",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,103 @@
     "flowcharts"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "flowchart-combine",
+      "displayName": "Combine Branches",
+      "description": "Merges multiple flowchart branches into a single combined output connection.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Combined",
+          "type": "flowchart"
+        }
+      ]
+    },
+    {
+      "typeId": "flowchart-diamond",
+      "displayName": "Diamond",
+      "description": "Creates a diamond-shaped flowchart node typically used for decisions.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "flowchart-render",
+      "displayName": "Flowchart",
+      "description": "Lays out connected flowchart nodes with ELK and renders them as an SVG diagram.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "render",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Render",
+          "type": "render"
+        }
+      ]
+    },
+    {
+      "typeId": "flowchart-group",
+      "displayName": "Group",
+      "description": "Groups connected flowchart nodes inside a titled container with optional layout overrides.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Content",
+          "type": "flowchart"
+        },
+        {
+          "name": "Input",
+          "type": "flowchart"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Group",
+          "type": "flowchart"
+        }
+      ]
+    },
+    {
+      "typeId": "flowchart-label",
+      "displayName": "Label",
+      "description": "Attaches a styled text label to a flowchart edge connecting two shapes.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "flowchart-oval",
+      "displayName": "Oval",
+      "description": "Creates an oval-shaped flowchart node typically used for start and end steps.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "flowchart-parallelogram",
+      "displayName": "Parallelogram",
+      "description": "Creates a parallelogram-shaped flowchart node typically used for input or output steps.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "flowchart-rectangle",
+      "displayName": "Rectangle",
+      "description": "Creates a rectangular flowchart node typically used for process steps.",
+      "category": "Flowchart (Flowcharts)",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
+  ]
 }

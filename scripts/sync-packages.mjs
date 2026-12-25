@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { extractPackageNodes } from './lib/extractNodes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PACKAGES_DIR = path.join(ROOT, 'packages');
@@ -64,7 +65,7 @@ for (const file of files) {
         if (!found) {
             throw new Error(`No sibling folder in ../Packages matched official package '${entry.id}'`);
         }
-        const { manifest, commit } = found;
+        const { dir, manifest, commit } = found;
         next.commit = commit;
         next.version = manifest.version || entry.version;
         next.ref = `v${next.version}`;
@@ -72,6 +73,8 @@ for (const file of files) {
         if (manifest.license !== undefined) next.license = manifest.license;
         if (manifest.minAppVersion !== undefined) next.minAppVersion = manifest.minAppVersion;
         if (Array.isArray(manifest.permissions)) next.permissions = manifest.permissions;
+        const nodes = extractPackageNodes(dir);
+        if (nodes.length > 0) next.nodes = nodes;
     } else {
         const { commit, ref } = resolveRemoteCommit(entry.repo);
         next.commit = commit;

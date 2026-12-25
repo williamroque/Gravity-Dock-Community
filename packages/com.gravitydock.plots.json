@@ -4,7 +4,7 @@
   "description": "Charts and plots: line, scatter, bar, histogram, box plot, area, pie/donut, heatmap, expression, and parametric plotting.",
   "repo": "https://github.com/williamroque/GravityDock-Plots",
   "ref": "v1.0.1",
-  "commit": "885d76d3a300f6f82542053e66217bb71b6b3738",
+  "commit": "fd485326e1071baadf935cb7b446533d6bc87c21",
   "version": "1.0.1",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,142 @@
     "plots"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "area-chart",
+      "displayName": "Area Chart",
+      "description": "Renders an SVG area chart from one or more dataframe Y columns, optionally stacked.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "bar-chart",
+      "displayName": "Bar Chart",
+      "description": "Renders a grouped or stacked SVG bar chart from a dataframe with optional grouping and error bars.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "box-plot",
+      "displayName": "Box Plot",
+      "description": "Renders SVG box-and-whisker plots comparing quartiles and optional outliers across dataframe columns.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "expression-plot",
+      "displayName": "Expression Plot",
+      "description": "Renders an SVG curve of a symbolic math expression y = f(x) over a specified X range.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "heatmap-data",
+      "displayName": "Heatmap (Data)",
+      "description": "Renders an SVG heatmap matrix from selected dataframe columns with optional cell values.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "heatmap-expression",
+      "displayName": "Heatmap (Expression)",
+      "description": "Renders an SVG heatmap evaluating z = f(x, y) across a configurable 2D grid.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "histogram",
+      "displayName": "Histogram",
+      "description": "Renders an SVG frequency histogram of a numeric dataframe column using fixed or Sturges' bins.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "line-plot",
+      "displayName": "Line Plot",
+      "description": "Renders an SVG line plot of one or more dataframe Y columns against a shared X column.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "overlay-plots",
+      "displayName": "Overlay Plots",
+      "description": "Overlays one or more plot renders onto a main plot using the main plot's axes and frame.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "parametric-plot",
+      "displayName": "Parametric Plot",
+      "description": "Renders an SVG parametric curve from x(t) and y(t) expressions over a parameter interval.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "pie-donut",
+      "displayName": "Pie/Donut Chart",
+      "description": "Renders an SVG pie or donut chart from label and value columns with optional percentages.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "qq-plot",
+      "displayName": "Q-Q Plot",
+      "description": "Renders a normal Q-Q scatter plot with a reference line to assess column normality.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "reference-line",
+      "displayName": "Reference Line",
+      "description": "Renders a horizontal or vertical reference line for standalone display or plot overlays.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "residual-plot",
+      "displayName": "Residual Plot",
+      "description": "Renders residuals versus fitted values around a horizontal zero line.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "typeId": "scatter-plot",
+      "displayName": "Scatter Plot",
+      "description": "Renders an SVG scatter plot with optional columns mapping point size and color gradient.",
+      "category": "General",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": []
+    }
+  ]
 }

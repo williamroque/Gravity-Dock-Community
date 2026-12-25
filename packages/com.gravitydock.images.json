@@ -4,7 +4,7 @@
   "description": "Read, transform, analyze, compose, and export raster images and vector SVG graphics, including FITS.",
   "repo": "https://github.com/williamroque/GravityDock-Images",
   "ref": "v1.0.0",
-  "commit": "f2fdb969a67a3eb30f32aaf528f79ccdf53b8d58",
+  "commit": "2f8babeb4ccfb806a0dcb155ae4ee5d3d68ebab6",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -17,5 +17,749 @@
   "permissions": [
     "fs:read",
     "fs:write"
+  ],
+  "nodes": [
+    {
+      "typeId": "images.annotate",
+      "displayName": "Annotate Image",
+      "description": "Overlays styled text annotations onto an image at a chosen corner or edge position.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "Text",
+          "type": "core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        }
+      ]
+    },
+    {
+      "typeId": "images.clahe",
+      "displayName": "CLAHE",
+      "description": "Enhances local image contrast using Contrast Limited Adaptive Histogram Equalization.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.colormap",
+      "displayName": "Colormap",
+      "description": "Maps image intensity values through a colormap with optional pre-stretch and interval scaling.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.compose-rgb",
+      "displayName": "Compose RGB",
+      "description": "Combines red, green, blue, and optional alpha images into a single color image using linear or Lupton asinh mode.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "R",
+          "type": "core:image"
+        },
+        {
+          "name": "G",
+          "type": "core:image"
+        },
+        {
+          "name": "B",
+          "type": "core:image"
+        },
+        {
+          "name": "A",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.compose-svg",
+      "displayName": "Compose SVG",
+      "description": "Combines multiple SVGs or images using overlay, horizontal, vertical, or grid layouts.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        },
+        {
+          "name": "Count",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "images.convert-type",
+      "displayName": "Convert Type",
+      "description": "Converts an image's pixel data type with range scaling, min/max normalization, or clamping.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.crop",
+      "displayName": "Crop",
+      "description": "Crops an image to a rectangular region defined by X, Y, width, and height.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "X",
+          "type": "core:number"
+        },
+        {
+          "name": "Y",
+          "type": "core:number"
+        },
+        {
+          "name": "Width",
+          "type": "core:number"
+        },
+        {
+          "name": "Height",
+          "type": "core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.crop-svg",
+      "displayName": "Crop SVG",
+      "description": "Crops an SVG's viewBox by pixel or percentage coordinates with optional overflow clipping.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:path | string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "images.fits-header",
+      "displayName": "FITS Header",
+      "description": "Extracts FITS header keyword cards from an image into a dataframe.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Header",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.fits-table",
+      "displayName": "FITS Table to Dataframe",
+      "description": "Reads a TABLE or BINTABLE HDU from a FITS file into a dataframe.",
+      "category": "Images",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "core:path"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Table",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.flip",
+      "displayName": "Flip",
+      "description": "Flips an image horizontally or vertically.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.gaussian-blur",
+      "displayName": "Gaussian Blur",
+      "description": "Applies a Gaussian blur filter to an image using the configured sigma radius.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.info",
+      "displayName": "Image Info",
+      "description": "Extracts image metadata, pixel min/max, history, width, height, and channel count.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Width",
+          "type": "core:number"
+        },
+        {
+          "name": "Height",
+          "type": "core:number"
+        },
+        {
+          "name": "Channels",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "images.math",
+      "displayName": "Image Math",
+      "description": "Performs pixel-wise arithmetic, thresholds, clamping, inversion, or NaN sanitization on images.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "core:image"
+        },
+        {
+          "name": "B",
+          "type": "core:image | core:number"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.image-to-svg",
+      "displayName": "Image to SVG",
+      "description": "Embeds a raster image inside an SVG wrapper as base64-encoded PNG or WebP.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "images.montage",
+      "displayName": "Montage",
+      "description": "Arranges an array of images into a single padded grid montage with a layout info dataframe.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Images",
+          "type": "core:image-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.qr-code",
+      "displayName": "QR Code",
+      "description": "Generates a styled QR code as an image and SVG with optional center logo and info table.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:string | core:number | core:boolean | core:any"
+        },
+        {
+          "name": "Logo",
+          "type": "core:image | core:svg | svg | render | core:render"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.rasterize",
+      "displayName": "Rasterize",
+      "description": "Rasterizes SVG markup, a rendered SVG, or an SVG file into a uint8 image with metadata.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:path | string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.read",
+      "displayName": "Read Image",
+      "description": "Reads one or more image files into image objects, frame arrays, and a metadata dataframe.",
+      "category": "Images",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "Frames",
+          "type": "core:image-array"
+        },
+        {
+          "name": "Path",
+          "type": "core:path"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.read-svg",
+      "displayName": "Read SVG",
+      "description": "Reads an SVG file from disk and outputs its markup, render data, path, and metadata.",
+      "category": "Images",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        },
+        {
+          "name": "Path",
+          "type": "core:path"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.render-svg",
+      "displayName": "Render SVG",
+      "description": "Renders SVG markup or a file with background, fit mode, and optional CSS variable resolution.",
+      "category": "Images",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:path | string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Render",
+          "type": "render"
+        }
+      ]
+    },
+    {
+      "typeId": "images.resize",
+      "displayName": "Resize",
+      "description": "Resizes an image with bilinear interpolation, preserving aspect ratio when one dimension is 0.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.rotate",
+      "displayName": "Rotate",
+      "description": "Rotates an image clockwise by 90, 180, or 270 degrees.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.show",
+      "displayName": "Show Image",
+      "description": "Renders an image or image array with configurable stretch, interval, gamma, and colormap preview options.",
+      "category": "Images",
+      "nodeInterface": "render",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image | core:image-array"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Render",
+          "type": "render"
+        }
+      ]
+    },
+    {
+      "typeId": "images.stretch",
+      "displayName": "Stretch",
+      "description": "Applies a tonal stretch curve (linear, sqrt, log, asinh, gamma, soft-knee, or smoothstep) to an image.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.svg-info",
+      "displayName": "SVG Info",
+      "description": "Inspects an SVG and outputs its dimensions, viewBox, aspect ratio, and element counts.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:path | string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Width",
+          "type": "core:number"
+        },
+        {
+          "name": "Height",
+          "type": "core:number"
+        },
+        {
+          "name": "ViewBox",
+          "type": "core:string"
+        },
+        {
+          "name": "ElementCount",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "images.to-grayscale",
+      "displayName": "To Grayscale",
+      "description": "Converts a color or multi-channel image to single-channel grayscale.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        }
+      ]
+    },
+    {
+      "typeId": "images.transform-svg",
+      "displayName": "Transform SVG",
+      "description": "Transforms an SVG by scaling, rotating, padding, resizing, or overriding its viewBox.",
+      "category": "Images",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | core:path | string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg"
+        },
+        {
+          "name": "Render",
+          "type": "render"
+        },
+        {
+          "name": "Content",
+          "type": "core:string"
+        }
+      ]
+    },
+    {
+      "typeId": "images.write",
+      "displayName": "Write Image",
+      "description": "Encodes and writes one or more images to disk as PNG, JPEG, WebP, or FITS.",
+      "category": "Images",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "Image",
+          "type": "core:image"
+        },
+        {
+          "name": "Path",
+          "type": "core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "images.write-svg",
+      "displayName": "Write SVG",
+      "description": "Writes SVG markup to disk with raw, pretty-printed, or minified formatting.",
+      "category": "Images",
+      "nodeInterface": "execute",
+      "inputs": [
+        {
+          "name": "SVG",
+          "type": "core:svg | svg | render | core:render | core:string | string"
+        },
+        {
+          "name": "Path",
+          "type": "core:path | core:string"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Success",
+          "type": "core:boolean"
+        },
+        {
+          "name": "Info",
+          "type": "core:dataframe"
+        }
+      ]
+    }
   ]
 }

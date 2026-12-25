@@ -4,7 +4,7 @@
   "description": "Comprehensive statistical analysis, hypothesis testing, distributions, and modeling.",
   "repo": "https://github.com/williamroque/GravityDock-Statistics",
   "ref": "v1.0.1",
-  "commit": "194516b4898edf64724c9a5d3b25daeb32430b01",
+  "commit": "819d8e56ab2d946933444a3587d67bfc8bc29806",
   "version": "1.0.1",
   "author": "Gravity Dock",
   "license": "MIT",
@@ -14,5 +14,512 @@
     "statistics"
   ],
   "minAppVersion": "1.1.0",
-  "permissions": []
+  "permissions": [],
+  "nodes": [
+    {
+      "typeId": "stats:correlation",
+      "displayName": "Correlation Matrix",
+      "description": "Computes pairwise Pearson or Spearman correlations across numeric dataframe columns as both matrix and tidy tables.",
+      "category": "Descriptive",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Matrix",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Tidy",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:crosstab",
+      "displayName": "Cross-Tabulation",
+      "description": "Builds a contingency table from two dataframe columns with optional normalization by row, column, or grand total.",
+      "category": "Descriptive",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Table",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:describe",
+      "displayName": "Describe (Extended)",
+      "description": "Computes count, mean, std dev, variance, min/max, standard error, confidence intervals, and percentiles per numeric column.",
+      "category": "Descriptive",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:quantiles",
+      "displayName": "Quantiles",
+      "description": "Computes a specified quantile value (0 to 1) for selected numeric columns in a dataframe.",
+      "category": "Descriptive",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:fit_dist",
+      "displayName": "Fit Distribution",
+      "description": "Fits a Normal, Poisson, Exponential, or Gamma distribution to a numeric column and outputs parameters and a fitted PDF curve.",
+      "category": "Distributions",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Parameters",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Fitted Curve",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:prob_calc",
+      "displayName": "Probability Calculator",
+      "description": "Evaluates PDF/PMF, CDF, or quantile values for common probability distributions on a scalar or dataframe column.",
+      "category": "Distributions",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:sample_dist",
+      "displayName": "Sample Distribution",
+      "description": "Generates seeded random samples from Normal, Uniform, Exponential, Gamma, Binomial, or Poisson distributions into a dataframe.",
+      "category": "Distributions",
+      "nodeInterface": "normal",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:anova",
+      "displayName": "ANOVA",
+      "description": "Runs a one-way ANOVA test across factor groups and outputs a summary table, F-statistic, and p-value.",
+      "category": "Inferential",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "F-Stat",
+          "type": "core:number"
+        },
+        {
+          "name": "P-Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:chisquare",
+      "displayName": "Chi-Square Test",
+      "description": "Runs a chi-square test of independence on two categorical dataframe columns and outputs the summary, Chi2 statistic, and p-value.",
+      "category": "Inferential",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Chi2",
+          "type": "core:number"
+        },
+        {
+          "name": "P-Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:nonparametric",
+      "displayName": "Non-Parametric Test",
+      "description": "Runs Mann-Whitney U, Wilcoxon Signed-Rank, or Kruskal-Wallis tests and outputs the summary table, test statistic, and p-value.",
+      "category": "Inferential",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Statistic",
+          "type": "core:number"
+        },
+        {
+          "name": "P-Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:normality",
+      "displayName": "Normality Test",
+      "description": "Tests a numeric column for normality using Jarque-Bera or Kolmogorov-Smirnov and outputs the summary, statistic, and p-value.",
+      "category": "Inferential",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Statistic",
+          "type": "core:number"
+        },
+        {
+          "name": "P-Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:ttest",
+      "displayName": "T-Test",
+      "description": "Runs a 1-sample, independent (Welch), or paired t-test and outputs the summary table, t-statistic, and p-value.",
+      "category": "Inferential",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "T-Stat",
+          "type": "core:number"
+        },
+        {
+          "name": "P-Value",
+          "type": "core:number"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:linear_regression",
+      "displayName": "Linear Regression (OLS)",
+      "description": "Fits an ordinary least squares linear regression model and outputs coefficients, fitted values, residuals, R-squared, and the model.",
+      "category": "Modeling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Fitted Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "R-Squared",
+          "type": "core:number"
+        },
+        {
+          "name": "Model",
+          "type": "core:data"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:logistic_regression",
+      "displayName": "Logistic Regression",
+      "description": "Trains a binary logistic regression classifier with L2 regularization and outputs metrics, coefficients, predictions, accuracy, and model.",
+      "category": "Modeling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Metrics",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Coefficients",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Fitted Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Accuracy",
+          "type": "core:number"
+        },
+        {
+          "name": "Model",
+          "type": "core:data"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:polynomial_fit",
+      "displayName": "Polynomial Fit",
+      "description": "Fits a polynomial regression of a chosen degree to one feature and outputs coefficients, fitted values, R-squared, and the model.",
+      "category": "Modeling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Summary",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "Fitted Data",
+          "type": "core:dataframe"
+        },
+        {
+          "name": "R-Squared",
+          "type": "core:number"
+        },
+        {
+          "name": "Model",
+          "type": "core:data"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:predict",
+      "displayName": "Predict (Evaluate Model)",
+      "description": "Evaluates a trained linear, polynomial, or logistic regression model on a dataframe and appends predictions to it.",
+      "category": "Modeling",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Model",
+          "type": "core:data"
+        },
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Predictions",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:acf",
+      "displayName": "Autocorrelation (ACF)",
+      "description": "Computes sample autocorrelation coefficients for lags 0 through maxLags on a numeric dataframe column.",
+      "category": "Time Series",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Lags",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:differencing",
+      "displayName": "Differencing",
+      "description": "Appends lagged difference or percent-change columns for selected numeric dataframe columns.",
+      "category": "Time Series",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:rolling",
+      "displayName": "Rolling Stats",
+      "description": "Computes rolling mean, std dev, min, max, or exponential moving average columns over a sliding window.",
+      "category": "Time Series",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:boxcox",
+      "displayName": "Box-Cox Transform",
+      "description": "Applies a Box-Cox power transformation (or natural log when lambda is 0) to positive values in numeric columns.",
+      "category": "Transforms",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:normalize",
+      "displayName": "Normalize / Scale",
+      "description": "Scales numeric dataframe columns using Z-Score standardization, Min-Max scaling, or Robust median/IQR scaling.",
+      "category": "Transforms",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    },
+    {
+      "typeId": "stats:outliers",
+      "displayName": "Outlier Detection",
+      "description": "Detects outliers via Z-Score or IQR bounds and either flags, filters out, or clips outlier values in numeric columns.",
+      "category": "Transforms",
+      "nodeInterface": "normal",
+      "inputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Data",
+          "type": "core:dataframe"
+        }
+      ]
+    }
+  ]
 }

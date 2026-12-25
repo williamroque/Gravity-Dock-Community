@@ -40,6 +40,7 @@ function collectPackages() {
     const artifact = sha256File(path.join(DIST, 'packages', `${entry.id}.gdpkg`));
     return {
       ...entry,
+      nodeCount: Array.isArray(entry.nodes) ? entry.nodes.length : 0,
       trustTier: entry.permissions.length === 0 ? 'sandboxed-pure' : 'permissions-required',
       downloadUrl: BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${entry.id}.gdpkg` : null,
       sha256: artifact?.sha256 || null,
