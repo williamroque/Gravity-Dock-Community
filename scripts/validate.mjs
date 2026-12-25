@@ -113,7 +113,7 @@ function validateThemes() {
       fail(scope, `folder name (${name}) must match id (${data.id})`);
     }
     for (const [k, v] of Object.entries(data.variables || {})) {
-      if (UNSAFE_CSS_VALUE.test(String(v))) {
+      if (typeof v === 'string' && UNSAFE_CSS_VALUE.test(v)) {
         fail(scope, `unsafe CSS value for ${k}: ${v}`);
       }
     }

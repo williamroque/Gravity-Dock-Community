@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gravity Dock Theme",
+  "title": "Gravity Dock Space Theme",
   "type": "object",
-  "required": ["format", "schemaVersion", "id", "name", "version", "author", "type", "cmTheme", "previewSwatches", "variables"],
+  "required": ["format", "schemaVersion", "id", "name", "version", "author", "variables"],
   "additionalProperties": false,
   "properties": {
     "format": { "const": "gravity-dock-theme" },
@@ -13,19 +13,22 @@
     "author": { "type": "string", "minLength": 1, "maxLength": 120 },
     "description": { "type": "string", "maxLength": 500 },
     "license": { "type": "string", "maxLength": 32 },
-    "type": { "enum": ["dark", "light"] },
-    "cmTheme": { "enum": ["nord", "one-dark", "github-light"] },
     "previewSwatches": {
       "type": "array",
-      "minItems": 4,
+      "minItems": 3,
       "maxItems": 6,
       "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" }
     },
     "variables": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^--[a-z0-9-]+$" },
-      "additionalProperties": { "type": "string", "maxLength": 200 }
+      "propertyNames": { "pattern": "^[a-zA-Z0-9._-]+$" },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string", "maxLength": 200 },
+          { "type": "number" }
+        ]
+      }
     }
   }
 }

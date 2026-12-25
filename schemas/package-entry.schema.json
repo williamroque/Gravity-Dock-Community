@@ -36,11 +36,12 @@
           "fs:manage",
           "fs:delete",
           "net:fetch",
+          "clipboard:read",
+          "clipboard:write",
           "shell:exec",
           "query",
-          "settings:read",
-          "document:pdf",
-          "image:decode"
+          "query:read",
+          "query:write"
         ]
       }
     }
