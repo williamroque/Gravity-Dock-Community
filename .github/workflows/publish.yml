@@ -36,12 +36,17 @@ jobs:
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           RELEASE_BASE_URL="https://github.com/${{ github.repository }}/releases/download/$TAG" npm run catalog
 
-      - name: Create GitHub Release with artifacts
+      - name: Create or update GitHub Release with artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          TAG="${{ steps.meta.outputs.tag }}"
           FILES=$(find dist -type f \( -name '*.gdpkg' -o -name '*.gdtheme' -o -name '*.gdsnip' -o -name '*.gdstamps' -o -name 'catalog.json' \))
-          gh release create "${{ steps.meta.outputs.tag }}" $FILES --title "${{ steps.meta.outputs.tag }}" --notes "Automated community catalog release."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" $FILES --title "$TAG" --notes "Automated community catalog release."
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
