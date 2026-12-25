@@ -4,7 +4,7 @@
   "description": "Nodes for string manipulation, regex matching, templating, splitting, joining, and encoding.",
   "repo": "https://github.com/williamroque/GravityDock-Strings",
   "ref": "v1.0.0",
-  "commit": "7f8c1ad178bb80e14e26022f15cb08a6e36361df",
+  "commit": "13bdc94be2911aa312d9bcd0bda2e35cd3aef3df",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

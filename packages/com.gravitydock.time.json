@@ -4,7 +4,7 @@
   "description": "Nodes for time-based events, scheduling, and calendar-accurate math.",
   "repo": "https://github.com/williamroque/GravityDock-Time",
   "ref": "v1.0.0",
-  "commit": "dee744204fd6142918ec3df616c87d4aada4de38",
+  "commit": "1d6977ebeee6ddff6cf18f223b4583d4d2983322",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

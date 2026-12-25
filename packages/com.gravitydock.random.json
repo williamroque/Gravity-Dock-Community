@@ -4,7 +4,7 @@
   "description": "Nodes for seeded PRNG, random numbers, booleans, array shuffling, sampling, weighted choice, splitting, UUIDs, and random strings.",
   "repo": "https://github.com/williamroque/GravityDock-Random",
   "ref": "v1.0.0",
-  "commit": "cf5da2bb78a67acf0aa200998ce28d2fdaec8577",
+  "commit": "4408723fe7595d3618ac177d2a77f4aa406559e0",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",

@@ -4,7 +4,7 @@
   "description": "Interop nodes for Gravity Dock strict records, live queries, and query renderers.",
   "repo": "https://github.com/williamroque/GravityDock-Query",
   "ref": "v1.0.0",
-  "commit": "5e752235d708c0361a4ef6c7ce08ae0308be105f",
+  "commit": "c6dc82795b4de269f0adad24323d1cef8e5be204",
   "version": "1.0.0",
   "author": "Gravity Dock",
   "license": "MIT",
