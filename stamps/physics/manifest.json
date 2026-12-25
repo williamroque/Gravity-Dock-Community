@@ -1,0 +1,202 @@
+{
+  "id": "physics",
+  "name": "Physics",
+  "version": "1.0.0",
+  "author": "Gravity Dock Team",
+  "description": "Circuit schematics, classical mechanics diagrams, optics lenses and mirrors, and wave templates.",
+  "defaultCategory": "Circuits",
+  "stamps": [
+    {
+      "file": "svgs/elec-resistor.svg",
+      "name": "Resistor",
+      "trigger": "elec-resistor",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-cap.svg",
+      "name": "Capacitor",
+      "trigger": "elec-cap",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-inductor.svg",
+      "name": "Inductor",
+      "trigger": "elec-inductor",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-dc.svg",
+      "name": "DC Voltage Source",
+      "trigger": "elec-dc",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-ac.svg",
+      "name": "AC Voltage Source",
+      "trigger": "elec-ac",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-gnd.svg",
+      "name": "Ground",
+      "trigger": "elec-gnd",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-diode.svg",
+      "name": "Diode",
+      "trigger": "elec-diode",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-led.svg",
+      "name": "LED",
+      "trigger": "elec-led",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-npn.svg",
+      "name": "NPN Transistor",
+      "trigger": "elec-npn",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-opamp.svg",
+      "name": "Op-Amp",
+      "trigger": "elec-opamp",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-switch.svg",
+      "name": "SPST Switch",
+      "trigger": "elec-switch",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/elec-meter.svg",
+      "name": "Meter / Gauge",
+      "trigger": "elec-meter",
+      "category": "Circuits",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/mech-incline.svg",
+      "name": "Inclined Plane & Block",
+      "trigger": "mech-incline",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mech-pulley.svg",
+      "name": "Pulley & Masses",
+      "trigger": "mech-pulley",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mech-spring.svg",
+      "name": "Coil Spring",
+      "trigger": "mech-spring",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/mech-pendulum.svg",
+      "name": "Pendulum",
+      "trigger": "mech-pendulum",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mech-wall.svg",
+      "name": "Ground / Wall Hatch",
+      "trigger": "mech-wall",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mech-pivot.svg",
+      "name": "Fulcrum / Pivot",
+      "trigger": "mech-pivot",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mech-cart.svg",
+      "name": "Cart on Track",
+      "trigger": "mech-cart",
+      "category": "Mechanics",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/opt-convex.svg",
+      "name": "Convex Lens",
+      "trigger": "opt-convex",
+      "category": "Optics & Waves",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/opt-concave.svg",
+      "name": "Concave Lens",
+      "trigger": "opt-concave",
+      "category": "Optics & Waves",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/opt-mirror.svg",
+      "name": "Concave Mirror",
+      "trigger": "opt-mirror",
+      "category": "Optics & Waves",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/opt-prism.svg",
+      "name": "Refracting Prism",
+      "trigger": "opt-prism",
+      "category": "Optics & Waves",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/wave-sine.svg",
+      "name": "Sine Wave",
+      "trigger": "wave-sine",
+      "category": "Optics & Waves",
+      "colorMode": "semantic",
+      "mode": "convert"
+    }
+  ]
+}

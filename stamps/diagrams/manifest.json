@@ -1,0 +1,178 @@
+{
+  "id": "diagrams",
+  "name": "Flowcharts & Diagramming",
+  "version": "1.0.0",
+  "author": "Gravity Dock Team",
+  "description": "Flowchart symbols, curly braces, callouts, frames, and general diagramming icons.",
+  "defaultCategory": "Flowchart",
+  "stamps": [
+    {
+      "file": "svgs/flow-decision.svg",
+      "name": "Decision Diamond",
+      "trigger": "flow-decision",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-io.svg",
+      "name": "Input / Output",
+      "trigger": "flow-io",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-terminal.svg",
+      "name": "Start / End Terminal",
+      "trigger": "flow-terminal",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-doc.svg",
+      "name": "Document",
+      "trigger": "flow-doc",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-db.svg",
+      "name": "Database Cylinder",
+      "trigger": "flow-db",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-subroutine.svg",
+      "name": "Subroutine",
+      "trigger": "flow-subroutine",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-input.svg",
+      "name": "Manual Input",
+      "trigger": "flow-input",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/flow-prep.svg",
+      "name": "Preparation",
+      "trigger": "flow-prep",
+      "category": "Flowchart",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/brace-l.svg",
+      "name": "Left Curly Brace",
+      "trigger": "brace-l",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/brace-r.svg",
+      "name": "Right Curly Brace",
+      "trigger": "brace-r",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/brace-t.svg",
+      "name": "Top Curly Brace",
+      "trigger": "brace-t",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/brace-b.svg",
+      "name": "Bottom Curly Brace",
+      "trigger": "brace-b",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/callout.svg",
+      "name": "Speech Callout",
+      "trigger": "callout",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/thought.svg",
+      "name": "Thought Bubble",
+      "trigger": "thought",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/frame.svg",
+      "name": "Dashed Group Frame",
+      "trigger": "frame",
+      "category": "Annotations & Callouts",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/actor.svg",
+      "name": "Actor / Person",
+      "trigger": "actor",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/cloud.svg",
+      "name": "Cloud",
+      "trigger": "cloud",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/file.svg",
+      "name": "File",
+      "trigger": "file",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/folder.svg",
+      "name": "Folder",
+      "trigger": "folder",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/badge-check.svg",
+      "name": "Check Badge",
+      "trigger": "badge-check",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/badge-x.svg",
+      "name": "Cross Badge",
+      "trigger": "badge-x",
+      "category": "General Icons",
+      "colorMode": "semantic",
+      "mode": "convert"
+    }
+  ]
+}

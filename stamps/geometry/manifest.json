@@ -1,0 +1,170 @@
+{
+  "id": "geometry",
+  "name": "Geometry & 3D Shapes",
+  "version": "1.0.0",
+  "author": "Gravity Dock Team",
+  "description": "2D polygons, triangles, circular sectors, and 3D solids with dashed hidden edges.",
+  "defaultCategory": "2D Shapes",
+  "stamps": [
+    {
+      "file": "svgs/tri-eq.svg",
+      "name": "Equilateral Triangle",
+      "trigger": "tri-eq",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/tri-right.svg",
+      "name": "Right Triangle",
+      "trigger": "tri-right",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/tri-iso.svg",
+      "name": "Isosceles Triangle",
+      "trigger": "tri-iso",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/parallelogram.svg",
+      "name": "Parallelogram",
+      "trigger": "parallelogram",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/trapezoid.svg",
+      "name": "Trapezoid",
+      "trigger": "trapezoid",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/rhombus.svg",
+      "name": "Rhombus",
+      "trigger": "rhombus",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/pentagon.svg",
+      "name": "Regular Pentagon",
+      "trigger": "pentagon",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/hexagon.svg",
+      "name": "Regular Hexagon",
+      "trigger": "hexagon",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/octagon.svg",
+      "name": "Regular Octagon",
+      "trigger": "octagon",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sector.svg",
+      "name": "Circular Sector",
+      "trigger": "sector",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/incircle.svg",
+      "name": "Inscribed Circle",
+      "trigger": "incircle",
+      "category": "2D Shapes",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/cube.svg",
+      "name": "Cube",
+      "trigger": "cube",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/prism-rect.svg",
+      "name": "Rectangular Prism",
+      "trigger": "prism-rect",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/prism-tri.svg",
+      "name": "Triangular Prism",
+      "trigger": "prism-tri",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/cylinder.svg",
+      "name": "Cylinder",
+      "trigger": "cylinder",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/cone.svg",
+      "name": "Cone",
+      "trigger": "cone",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sphere.svg",
+      "name": "Sphere",
+      "trigger": "sphere",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/pyramid.svg",
+      "name": "Square Pyramid",
+      "trigger": "pyramid",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/tetrahedron.svg",
+      "name": "Tetrahedron",
+      "trigger": "tetrahedron",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/plane3d.svg",
+      "name": "3D Plane with Normal",
+      "trigger": "plane3d",
+      "category": "3D Solids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    }
+  ]
+}

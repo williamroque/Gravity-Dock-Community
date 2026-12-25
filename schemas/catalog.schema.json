@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gravity Dock Community Catalog",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "packages", "themes", "snippets", "stamps"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "type": "string" },
+    "packages": { "type": "array", "items": { "type": "object" } },
+    "themes": { "type": "array", "items": { "type": "object" } },
+    "snippets": { "type": "array", "items": { "type": "object" } },
+    "stamps": { "type": "array", "items": { "type": "object" } }
+  }
+}

@@ -1,0 +1,18 @@
+name: Submit Snippet Pack
+description: Submit a Gravity Dock snippet pack (.gdsnip)
+title: '[Snippets]: '
+labels: ['submission', 'snippets']
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Pack ID
+      placeholder: my-snippets
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Drag and drop your .gdsnip file (or paste JSON)
+    validations:
+      required: true

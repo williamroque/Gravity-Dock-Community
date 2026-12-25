@@ -1,0 +1,18 @@
+{
+  "id": "com.gravitydock.flowcharts",
+  "name": "Flowcharts",
+  "description": "Standard flowchart nodes and rendering capabilities.",
+  "repo": "https://github.com/williamroque/GravityDock-Flowcharts",
+  "ref": "v1.0.0",
+  "commit": "88987f04ec4881dd1a8830508e358af5731a248a",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "Diagrams & Visuals",
+  "tags": [
+    "flowcharts"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": []
+}

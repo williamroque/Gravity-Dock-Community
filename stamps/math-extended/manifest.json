@@ -1,0 +1,170 @@
+{
+  "id": "math-extended",
+  "name": "Math Extended",
+  "version": "1.0.0",
+  "author": "Gravity Dock Team",
+  "description": "Additional math grids, distributions, calculus diagrams, and algebraic frames complementing Gravity Dock built-ins.",
+  "defaultCategory": "Plots & Grids",
+  "stamps": [
+    {
+      "file": "svgs/polar-grid.svg",
+      "name": "Polar Grid",
+      "trigger": "polar-grid",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/axes-q1.svg",
+      "name": "First-Quadrant Axes",
+      "trigger": "axes-q1",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/axes-log.svg",
+      "name": "Semi-Log Axes",
+      "trigger": "axes-log",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/bell-curve.svg",
+      "name": "Normal Distribution",
+      "trigger": "bell-curve",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/riemann.svg",
+      "name": "Riemann Sum",
+      "trigger": "riemann",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/boxplot.svg",
+      "name": "Box-and-Whisker Plot",
+      "trigger": "boxplot",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/phase-plane.svg",
+      "name": "Phase Plane Saddle",
+      "trigger": "phase-plane",
+      "category": "Plots & Grids",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/comm-tri.svg",
+      "name": "Commutative Triangle",
+      "trigger": "comm-tri",
+      "category": "Algebra & Category Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/exact-seq.svg",
+      "name": "Short Exact Sequence",
+      "trigger": "exact-seq",
+      "category": "Algebra & Category Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/mat-brackets.svg",
+      "name": "Matrix Brackets",
+      "trigger": "mat-brackets",
+      "category": "Algebra & Category Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/det-bars.svg",
+      "name": "Determinant Bars",
+      "trigger": "det-bars",
+      "category": "Algebra & Category Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/vec-decomp.svg",
+      "name": "Vector Decomposition",
+      "trigger": "vec-decomp",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/interval-closed.svg",
+      "name": "Closed Interval",
+      "trigger": "interval-closed",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/interval-open.svg",
+      "name": "Open Interval",
+      "trigger": "interval-open",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/tangent.svg",
+      "name": "Tangent Line",
+      "trigger": "tangent",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/step-fn.svg",
+      "name": "Step Function",
+      "trigger": "step-fn",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/discontinuity.svg",
+      "name": "Jump Discontinuity",
+      "trigger": "discontinuity",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/paraboloid.svg",
+      "name": "Paraboloid Surface",
+      "trigger": "paraboloid",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/blob2d.svg",
+      "name": "2D Region Blob",
+      "trigger": "blob2d",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/blob3d.svg",
+      "name": "3D Region Blob",
+      "trigger": "blob3d",
+      "category": "Calculus & Analysis",
+      "colorMode": "semantic",
+      "mode": "raw"
+    }
+  ]
+}

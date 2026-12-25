@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gravity Dock Theme",
+  "type": "object",
+  "required": ["format", "schemaVersion", "id", "name", "version", "author", "type", "cmTheme", "previewSwatches", "variables"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "gravity-dock-theme" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "minLength": 2, "maxLength": 80 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 500 },
+    "license": { "type": "string", "maxLength": 32 },
+    "type": { "enum": ["dark", "light"] },
+    "cmTheme": { "enum": ["nord", "one-dark", "github-light"] },
+    "previewSwatches": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{3,8}$" }
+    },
+    "variables": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^--[a-z0-9-]+$" },
+      "additionalProperties": { "type": "string", "maxLength": 200 }
+    }
+  }
+}

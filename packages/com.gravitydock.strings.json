@@ -1,0 +1,18 @@
+{
+  "id": "com.gravitydock.strings",
+  "name": "Strings",
+  "description": "Nodes for string manipulation, regex matching, templating, splitting, joining, and encoding.",
+  "repo": "https://github.com/williamroque/GravityDock-Strings",
+  "ref": "v1.0.0",
+  "commit": "a9c3d029e3d8062707d3e0fd552999ebb60b59f3",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "Text & Utilities",
+  "tags": [
+    "strings"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": []
+}

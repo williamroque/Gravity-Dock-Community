@@ -1,0 +1,202 @@
+{
+  "id": "computer-science",
+  "name": "Computer Science",
+  "version": "1.0.0",
+  "author": "Gravity Dock Team",
+  "description": "Digital logic gates, data structures, finite state machines, complexity plots, and systems architecture icons.",
+  "defaultCategory": "Digital Logic",
+  "stamps": [
+    {
+      "file": "svgs/gate-and.svg",
+      "name": "AND Gate",
+      "trigger": "gate-and",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-or.svg",
+      "name": "OR Gate",
+      "trigger": "gate-or",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-not.svg",
+      "name": "NOT Gate",
+      "trigger": "gate-not",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-nand.svg",
+      "name": "NAND Gate",
+      "trigger": "gate-nand",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-nor.svg",
+      "name": "NOR Gate",
+      "trigger": "gate-nor",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-xor.svg",
+      "name": "XOR Gate",
+      "trigger": "gate-xor",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/gate-xnor.svg",
+      "name": "XNOR Gate",
+      "trigger": "gate-xnor",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/mux2.svg",
+      "name": "2:1 Multiplexer",
+      "trigger": "mux2",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/dff.svg",
+      "name": "D Flip-Flop",
+      "trigger": "dff",
+      "category": "Digital Logic",
+      "colorMode": "semantic",
+      "mode": "raw"
+    },
+    {
+      "file": "svgs/ds-array.svg",
+      "name": "Array Cells",
+      "trigger": "ds-array",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-llnode.svg",
+      "name": "Linked List Node",
+      "trigger": "ds-llnode",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-dllnode.svg",
+      "name": "Doubly Linked Node",
+      "trigger": "ds-dllnode",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-btree.svg",
+      "name": "Binary Tree Skeleton",
+      "trigger": "ds-btree",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-stack.svg",
+      "name": "Stack Frame",
+      "trigger": "ds-stack",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-queue.svg",
+      "name": "Queue",
+      "trigger": "ds-queue",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/ds-hash.svg",
+      "name": "Hash Table Bucket",
+      "trigger": "ds-hash",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/fsm-state.svg",
+      "name": "FSM State",
+      "trigger": "fsm-state",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/fsm-accept.svg",
+      "name": "FSM Accepting State",
+      "trigger": "fsm-accept",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/big-o.svg",
+      "name": "Big-O Growth Chart",
+      "trigger": "big-o",
+      "category": "Data Structures & Theory",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sys-server.svg",
+      "name": "Server Rack",
+      "trigger": "sys-server",
+      "category": "Systems & Architecture",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sys-client.svg",
+      "name": "Client / Browser",
+      "trigger": "sys-client",
+      "category": "Systems & Architecture",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sys-lb.svg",
+      "name": "Load Balancer",
+      "trigger": "sys-lb",
+      "category": "Systems & Architecture",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sys-mq.svg",
+      "name": "Message Queue",
+      "trigger": "sys-mq",
+      "category": "Systems & Architecture",
+      "colorMode": "semantic",
+      "mode": "convert"
+    },
+    {
+      "file": "svgs/sys-cache.svg",
+      "name": "Cache / Fast Store",
+      "trigger": "sys-cache",
+      "category": "Systems & Architecture",
+      "colorMode": "semantic",
+      "mode": "convert"
+    }
+  ]
+}

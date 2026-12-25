@@ -1,0 +1,24 @@
+{
+  "id": "com.gravitydock.shell",
+  "name": "Shell",
+  "description": "Composable shell execution, parameterized scripts, environment contexts, and live terminal streaming.",
+  "repo": "https://github.com/williamroque/GravityDock-Shell",
+  "ref": "v1.0.0",
+  "commit": "59eb31a515e18c4782d38502583c1d976be2b295",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "System & Automation",
+  "tags": [
+    "shell"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": [
+    "shell:exec",
+    "fs:read",
+    "fs:write",
+    "fs:manage",
+    "fs:delete"
+  ]
+}

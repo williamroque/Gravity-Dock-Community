@@ -1,0 +1,23 @@
+{
+  "id": "com.gravitydock.filesystem",
+  "name": "Filesystem",
+  "description": "Nodes for interacting with the local filesystem (reading, writing, watching, and path manipulation).",
+  "repo": "https://github.com/williamroque/GravityDock-Filesystem",
+  "ref": "v1.0.0",
+  "commit": "ca7eb7bac5d9b284d97f5e8e5e242826969f7fe1",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "System & Automation",
+  "tags": [
+    "filesystem"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": [
+    "fs:read",
+    "fs:write",
+    "fs:manage",
+    "fs:delete"
+  ]
+}

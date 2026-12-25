@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gravity Dock Package Registry Entry",
+  "type": "object",
+  "required": ["id", "name", "description", "repo", "ref", "commit", "version", "author", "license", "permissions"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9._-]+$", "minLength": 3, "maxLength": 100 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "repo": { "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+    "ref": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][0-9A-Za-z.-]+)?$" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "license": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0"]
+    },
+    "official": { "type": "boolean" },
+    "category": { "type": "string", "maxLength": 80 },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 32 }
+    },
+    "minAppVersion": { "type": "string", "maxLength": 32 },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "fs:read",
+          "fs:write",
+          "fs:manage",
+          "fs:delete",
+          "net:fetch",
+          "shell:exec",
+          "query",
+          "settings:read",
+          "document:pdf",
+          "image:decode"
+        ]
+      }
+    }
+  }
+}

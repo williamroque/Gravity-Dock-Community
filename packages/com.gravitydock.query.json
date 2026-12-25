@@ -1,0 +1,20 @@
+{
+  "id": "com.gravitydock.query",
+  "name": "Query",
+  "description": "Interop nodes for Gravity Dock strict records, live queries, and query renderers.",
+  "repo": "https://github.com/williamroque/GravityDock-Query",
+  "ref": "v1.0.0",
+  "commit": "a414667465e52e5f3c2ea54b6c5cd246e5497fb5",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "Data & Analytics",
+  "tags": [
+    "query"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": [
+    "query"
+  ]
+}

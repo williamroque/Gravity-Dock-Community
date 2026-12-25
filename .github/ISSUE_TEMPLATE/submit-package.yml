@@ -1,0 +1,52 @@
+name: Submit Package
+description: Submit or update an open-source Gravity Dock package (.gdpkg)
+title: '[Package]: '
+labels: ['submission', 'package']
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Package ID
+      placeholder: com.example.my-package
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository URL
+      placeholder: https://github.com/username/repo
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Release Tag
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA (40 hex chars)
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: SPDX License
+      options:
+        - MIT
+        - Apache-2.0
+        - BSD-2-Clause
+        - BSD-3-Clause
+        - ISC
+        - MPL-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Declared Permissions (one per line, or leave empty)
+      placeholder: |
+        fs:read
+        net:fetch

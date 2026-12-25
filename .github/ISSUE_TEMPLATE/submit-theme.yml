@@ -1,0 +1,18 @@
+name: Submit Theme
+description: Submit a declarative Gravity Dock theme (.gdtheme)
+title: '[Theme]: '
+labels: ['submission', 'theme']
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Theme ID
+      placeholder: nord-frost
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Drag and drop your .gdtheme file (or paste JSON)
+    validations:
+      required: true

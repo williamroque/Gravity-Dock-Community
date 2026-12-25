@@ -1,0 +1,20 @@
+{
+  "name": "gravity-dock-community",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official and community packages, themes, snippet packs, and stamp packs for Gravity Dock.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "validate:strict": "node scripts/validate.mjs --strict",
+    "build": "node scripts/build.mjs",
+    "catalog": "node scripts/generate-catalog.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "ajv": "^8.17.1"
+  }
+}

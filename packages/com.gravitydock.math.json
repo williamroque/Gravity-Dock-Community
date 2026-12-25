@@ -1,0 +1,18 @@
+{
+  "id": "com.gravitydock.math",
+  "name": "Math",
+  "description": "Computer Algebra System, numerical evaluation, linear algebra, and robust LaTeX rendering.",
+  "repo": "https://github.com/williamroque/GravityDock-Math",
+  "ref": "v1.0.0",
+  "commit": "699a1cd359780e4e2949733ccc317a4b4fad5029",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "Math & Science",
+  "tags": [
+    "math"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "com.gravitydock.documents",
+  "name": "Documents",
+  "description": "Universal semantic document abstraction (core:document) for reading, transforming, diffing, theming, previewing, and exporting documents.",
+  "repo": "https://github.com/williamroque/GravityDock-Documents",
+  "ref": "v1.0.0",
+  "commit": "268c8a14b4c7cd0d35ddca08b3ac1450df99c535",
+  "version": "1.0.0",
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "official": true,
+  "category": "Documents & Media",
+  "tags": [
+    "documents"
+  ],
+  "minAppVersion": "1.1.0",
+  "permissions": [
+    "fs:read",
+    "fs:write"
+  ]
+}
