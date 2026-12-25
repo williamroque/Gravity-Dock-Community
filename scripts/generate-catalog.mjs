@@ -42,7 +42,7 @@ function collectPackages() {
       ...entry,
       nodeCount: Array.isArray(entry.nodes) ? entry.nodes.length : 0,
       trustTier: entry.permissions.length === 0 ? 'sandboxed-pure' : 'permissions-required',
-      downloadUrl: BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${entry.id}.gdpkg` : null,
+      downloadUrl: artifact && BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${entry.id}.gdpkg` : null,
       sha256: artifact?.sha256 || null,
       size: artifact?.size || null,
     };
@@ -62,7 +62,7 @@ function collectThemes() {
       description: theme.description || '',
       license: theme.license || 'MIT',
       previewSwatches: theme.previewSwatches || [],
-      downloadUrl: BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdtheme` : null,
+      downloadUrl: artifact && BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdtheme` : null,
       sha256: artifact?.sha256 || null,
       size: artifact?.size || null,
     };
@@ -83,7 +83,7 @@ function collectSnippets() {
       description: data.pack.description || '',
       count: (data.snippets || []).length,
       hasScripts,
-      downloadUrl: BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdsnip` : null,
+      downloadUrl: artifact && BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdsnip` : null,
       sha256: artifact?.sha256 || null,
       size: artifact?.size || null,
     };
@@ -103,7 +103,7 @@ function collectStamps() {
       description: manifest.description || '',
       defaultCategory: manifest.defaultCategory || 'General',
       count: (manifest.stamps || []).length,
-      downloadUrl: BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdstamps` : null,
+      downloadUrl: artifact && BASE_DOWNLOAD_URL ? `${BASE_DOWNLOAD_URL}/${name}.gdstamps` : null,
       sha256: artifact?.sha256 || null,
       size: artifact?.size || null,
     };
