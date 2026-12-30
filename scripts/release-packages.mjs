@@ -125,6 +125,7 @@ for (const pkgName of packages) {
 console.log('\n=== Syncing & validating Gravity-Dock-Community ===');
 run('npm', ['run', 'sync:packages'], ROOT, flags.dryRun);
 run('npm', ['run', 'validate:strict'], ROOT, flags.dryRun);
+run('npm', ['run', 'catalog'], ROOT, flags.dryRun);
 
 if (released.length > 0) {
     const summary = released.map((r) => `${r.name}@${r.version}`).join(', ');
