@@ -14,7 +14,8 @@
     "build:packages": "node scripts/build-packages.mjs",
     "catalog": "node scripts/generate-catalog.mjs",
     "sync:packages": "node scripts/sync-packages.mjs",
-    "sync:packages:remote": "node scripts/sync-packages.mjs --remote"
+    "sync:packages:remote": "node scripts/sync-packages.mjs --remote",
+    "release:packages": "node scripts/release-packages.mjs"
   },
   "dependencies": {
     "adm-zip": "^0.5.16",
